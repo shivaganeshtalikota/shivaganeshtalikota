@@ -7,14 +7,15 @@
   A daily Action refreshes the numbers. See assets/README.md.
 -->
 
-<img width="100%" src="assets/header.svg" alt="Shiva Ganesh Talikota — Founder & Product Engineer at matriXO" />
+<img width="100%" src="assets/header.svg" alt="Shiva Ganesh Talikota — ROC Specialist at Amazon (primary role) · Founder &amp; Product Engineer at matriXO" />
 
 <a href="https://shivaganeshtalikota.vercel.app">
-  <img src="assets/typing.svg" alt="Founder & product engineer — matriXO, afterself, automapp, pAIr — open to full-time roles and freelance work" />
+  <img src="assets/typing.svg" alt="Boot log — Amazon ROC Specialist starts first as PID 1, then matriXO, afterself, automapp, pAIr — open to full-time roles and freelance work" />
 </a>
 
 <br/>
 
+[![Amazon](https://img.shields.io/badge/Amazon-ROC_Specialist_·_primary-FF9900?style=for-the-badge&labelColor=05070f&logo=amazon&logoColor=white)](https://linkedin.com/in/shivaganesht)
 [![Portfolio](https://img.shields.io/badge/Portfolio-shivaganeshtalikota.vercel.app-4338ca?style=for-the-badge&labelColor=05070f&logo=vercel&logoColor=white)](https://shivaganeshtalikota.vercel.app)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-shivaganesht-0A66C2?style=for-the-badge&labelColor=05070f&logo=linkedin&logoColor=white)](https://linkedin.com/in/shivaganesht)
 [![Email](https://img.shields.io/badge/Email-shivaganesht@icloud.com-EA4335?style=for-the-badge&labelColor=05070f&logo=maildotru&logoColor=white)](mailto:shivaganesht@icloud.com)
@@ -31,8 +32,8 @@ shiva@matrixo:~$ neofetch
                         shiva@matrixo
     ▄▄████████▄▄        ──────────────────────────────────────────────────
    ███▀      ▀███       name      Shiva Ganesh Talikota
-   ███▄▄                role      Founder & Product Engineer @ matriXO (2023 → now)
-    ▀▀██████▄▄          day job   ROC Specialist @ Amazon (Oct 2026 → now)
+   ███▄▄                role      ROC Specialist @ Amazon (Oct 2026 → now) · primary
+    ▀▀██████▄▄          founder   Founder & Product Engineer @ matriXO (2023 → now)
           ▀▀███         location  Hyderabad, IN · UTC+05:30
    ███▄      ▄███       degree    B.Tech CSE (AI & ML) · KPRIT · May 2026
     ▀▀████████▀▀        kernel    agentic AI · multi-agent systems · full-stack
@@ -43,21 +44,37 @@ shiva@matrixo:~$ neofetch
                         status    ● open to full-time roles  ● taking freelance
 ```
 
-I build AI systems that actually ship. I founded **[matriXO](https://matrixo.in)** in my second year of college to fix a problem I kept running into: you finish a degree with no real sense of which parts of it employers care about. matriXO lines what a student has covered against what job listings ask for, and points them at what's missing. I've engineered every part of it — product, architecture, code, releases — from zero to 2,000+ users. Since October 2026 I've also been a **ROC Specialist at Amazon**, and I keep building matriXO and my own products alongside it.
+By day I'm a **ROC Specialist at Amazon** — my primary role since October 2026. Alongside it, I build AI systems that actually ship. I founded **[matriXO](https://matrixo.in)** in my second year of college to fix a problem I kept running into: you finish a degree with no real sense of which parts of it employers care about. matriXO lines what a student has covered against what job listings ask for, and points them at what's missing. I've engineered every part of it — product, architecture, code, releases — from zero to 2,000+ users, and I keep building it and my own products alongside the day job.
 
 The work I like most sits underneath the product: **agent systems with hard boundaries.** My rule for automapp is that *the model proposes, it never executes*. My rule for pAIr is that *every eligibility claim cites a document a user can open*. A confident wrong answer is worse than no answer.
 
 <div align="center">
 
+![Amazon](https://img.shields.io/badge/Amazon-ROC_Specialist_·_primary-FF9900?style=flat-square&labelColor=05070f&logo=amazon&logoColor=white)
 ![Users](https://img.shields.io/badge/matriXO-2%2C000%2B_users-7c3aed?style=flat-square&labelColor=05070f)
 ![Uptime](https://img.shields.io/badge/uptime-99.9%25-22c55e?style=flat-square&labelColor=05070f)
 ![SAP](https://img.shields.io/badge/SAP_Code_Unnati_4.0-Runner--Up-0FAAFF?style=flat-square&labelColor=05070f&logo=sap&logoColor=white)
-![Amazon](https://img.shields.io/badge/Amazon-ROC_Specialist-FF9900?style=flat-square&labelColor=05070f&logo=amazon&logoColor=white)
 ![Microsoft](https://img.shields.io/badge/Microsoft-4×_speaker-5E5E5E?style=flat-square&labelColor=05070f&logo=microsoft&logoColor=white)
 ![Guinness](https://img.shields.io/badge/Agentathon_2025-Guinness_World_Record_event-f59e0b?style=flat-square&labelColor=05070f)
 ![Talks](https://img.shields.io/badge/talks_%26_events-20%2B-4338ca?style=flat-square&labelColor=05070f)
 
 </div>
+
+<img width="100%" src="assets/divider.svg" alt="" />
+
+## `> systemctl status primary.service`
+
+```console
+shiva@matrixo:~$ systemctl status primary.service
+● primary.service — ROC Specialist @ Amazon
+     Loaded: loaded (/etc/career/amazon.service; enabled; preset: primary)
+     Active: active (running) since Oct 2026
+   Main PID: 1 (shiva)
+     CGroup: /career.slice/primary.service
+             └─ amazon.roc_specialist
+   Children: matriXO.service · afterself · automapp · devagentic · freelance.socket
+             (side processes — all still running, nothing was stopped)
+```
 
 <img width="100%" src="assets/divider.svg" alt="" />
 
@@ -319,8 +336,18 @@ Verification is its own stage on purpose: an eligibility answer that reaches a s
 
 ## `> git log --experience`
 
+<div align="center">
+<img width="100%" src="assets/timeline.svg" alt="Career as a git graph: HEAD is ROC Specialist at Amazon (Oct 2026 → now, primary); matriXO is a long-running branch that is still running; KPRIT merges back as graduated, May 2026" />
+</div>
+
+
+<details>
+<summary><b>Plain-text log &amp; what each role involved</b></summary>
+
+<br/>
+
 ```diff
-+ Oct 2026 → now Amazon ··························· ROC Specialist
++ Oct 2026 → now Amazon ··························· ROC Specialist  ← HEAD · primary
 + 2023 → now     matriXO ·························· Founder & Product Engineer
 + Mar–Jun 2026   Dell Technologies India ··········· Tech & Media Team Ambassador
 + 2025           Student Tribe ····················· Media & Marketing · "Prost. Campus Hero"
@@ -330,11 +357,6 @@ Verification is its own stage on purpose: an eligibility answer that reaches a s
 + Oct 23–Mar 24  OSSEB ····························· Technical Lead · IoT / Arduino
 ! Nov 22–May 26  KPRIT ····························· B.Tech CSE (AI & ML) — graduated
 ```
-
-<details>
-<summary><b>What each role involved</b></summary>
-
-<br/>
 
 | Role | Detail |
 |---|---|
@@ -389,12 +411,14 @@ Full list with photos → [shivaganeshtalikota.vercel.app/speaking](https://shiv
 *In the spirit of [nownownow.com](https://nownownow.com) — mirrors [/now](https://shivaganeshtalikota.vercel.app/now) on my site.*
 
 <div align="center">
-<img width="100%" src="assets/processes.svg" alt="What I am doing now, as htop: matriXO, Amazon ROC Specialist, afterself, automapp, DevAgentic workshops, Topmate mentoring, learning WebGL and agent evaluation, open to freelance" />
+<img width="100%" src="assets/processes.svg" alt="What I am doing now, as htop: Amazon ROC Specialist (primary), matriXO, afterself, automapp, DevAgentic workshops, Topmate mentoring, learning WebGL and agent evaluation, open to freelance" />
 </div>
 
 <img width="100%" src="assets/divider.svg" alt="" />
 
 ## `> ./contact --open-to`
+
+**Now** — ROC Specialist @ Amazon, my primary role since October 2026
 
 **Roles** — Product Engineer · Software Engineer (full-stack / AI platform) · Applied AI Engineer — **full-time**
 

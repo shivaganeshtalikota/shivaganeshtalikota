@@ -9,6 +9,7 @@ overwritten on every run of the generator.
 | `typing.svg` | Terminal window that types `./boot --profile` and prints a boot log | `readme-typing-svg.demolab.com` |
 | `orbit.svg` | Tech stack riding three tilted orbits around a pulsing core | — |
 | `processes.svg` | `/now`, rendered as htop | — |
+| `timeline.svg` | Career as `git log --graph` — Amazon at HEAD, matriXO still running on its own branch | — |
 | `divider.svg` | Neon section rail with a travelling data packet | — |
 | `stats.svg` | GitHub activity HUD card | `github-readme-stats.vercel.app` |
 | `languages.svg` | Language split by bytes | `github-readme-stats.vercel.app/api/top-langs` |

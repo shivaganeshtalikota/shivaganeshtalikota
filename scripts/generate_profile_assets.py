@@ -19,6 +19,7 @@ to get the higher rate limit in Actions.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 import os
@@ -299,7 +300,7 @@ def render_header(data: dict) -> str:
     )
     name = "SHIVA GANESH TALIKOTA"
     chips = [
-        ("ROC SPECIALIST @ AMAZON", "#fbbf24", False),
+        ("FOUNDER @ matriXO", "#c084fc", False),
         ("2,000+ USERS · 99.9% UPTIME", ACCENT, False),
         ("OPEN TO ROLES + FREELANCE", "#4ade80", True),
     ]
@@ -323,7 +324,7 @@ def render_header(data: dict) -> str:
         cx += cw + 12
 
     return f"""
-<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Shiva Ganesh Talikota, Founder &amp; Product Engineer at matriXO">
+<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Shiva Ganesh Talikota: ROC Specialist at Amazon (primary role); Founder &amp; Product Engineer at matriXO">
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#03040b"/>
@@ -388,10 +389,15 @@ def render_header(data: dict) -> str:
     <text class="g2" x="56" y="108" fill="{ACCENT2}" fill-opacity=".85">{name}</text>
     <text x="56" y="108" fill="#ffffff">{name}</text>
   </g>
-  <text class="rise d3" x="57" y="140" font-family="{FONT}" font-size="17" font-weight="700" letter-spacing="2.6" fill="#d8b4fe">FOUNDER &amp; PRODUCT ENGINEER &#183; matriXO</text>
+  <g class="rise d3">
+    <text x="57" y="141" font-family="{FONT}" font-size="19" font-weight="800" letter-spacing="2.4" fill="#fbbf24">ROC SPECIALIST @ AMAZON</text>
+    <rect x="392" y="125" width="138" height="22" rx="4" fill="#fbbf24" fill-opacity=".12" stroke="#fbbf24" stroke-opacity=".9"/>
+    <circle cx="405" cy="136" r="3.6" fill="#fbbf24"><animate attributeName="opacity" values="1;.25;1" dur="1.4s" repeatCount="indefinite"/></circle>
+    <text x="415" y="140.5" font-family="{MONO}" font-size="11.5" font-weight="700" letter-spacing=".8" fill="#fde68a">PID 1 &#183; PRIMARY</text>
+  </g>
   <g class="rise d4">
-    <text x="57" y="170" font-family="{MONO}" font-size="13.5" fill="#67e8f9">&gt; agentic AI &#183; multi-agent systems &#183; full-stack product</text>
-    <rect class="blink" x="468" y="158" width="8" height="15" fill="#67e8f9"/>
+    <text x="57" y="170" font-family="{MONO}" font-size="13.5" fill="#67e8f9">&gt; founder @ matriXO &#183; agentic AI &#183; multi-agent systems &#183; full-stack product</text>
+    <rect class="blink" x="616" y="158" width="8" height="15" fill="#67e8f9"/>
   </g>
 
   {''.join(chip_svg)}
@@ -417,12 +423,12 @@ def render_typing(data: dict) -> str:
     cmd = "./boot --profile --verbose"
     green, blue, amber = "#4ade80", "#60a5fa", "#fbbf24"
     rows = [
+        ("[MAIN]", amber, "amazon.roc_specialist", "primary role · pid 1 · since Oct 2026", amber),
         ("[ OK ]", green, "mount /dev/brain", "agentic AI · multi-agent systems · RAG", ACCENT),
         ("[ OK ]", green, "matriXO.service", "active · 2,000+ users · 99.9% uptime", ACCENT),
         ("[ OK ]", green, "afterself.service", "AI twin · per-twin AES-256-GCM keys", ACCENT),
         ("[ OK ]", green, "automapp.policy", "assert model.proposes() and not model.executes()", "#fde68a"),
         ("[ OK ]", green, "pAIr.agents[7]", "310 docs · FAISS · 15+ languages · SAP runner-up", ACCENT),
-        ("[INFO]", blue, "amazon.roc_specialist", "running since Oct 2026", amber),
         ("[LIVE]", ACCENT2, "freelance.socket", "listening · shivaganesht@icloud.com", ACCENT2),
     ]
     h = top + len(rows) * lh + lh + 34
@@ -474,7 +480,7 @@ def render_typing(data: dict) -> str:
         )
 
     return f"""
-<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Terminal boot log: matriXO, afterself, automapp, pAIr, Amazon ROC Specialist, open to freelance">
+<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Terminal boot log: Amazon ROC Specialist as the primary process, then matriXO, afterself, automapp, pAIr, and freelance">
   <defs>
     <clipPath id="win"><rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="12"/></clipPath>
     <clipPath id="cmdclip"><rect x="{cmd_x:.1f}" y="{top - 18}" width="0" height="26"/></clipPath>
@@ -802,8 +808,8 @@ def render_processes(data: dict) -> str:
     decorative motion -- there are deliberately no numbers on them."""
     w = 1000
     rows = [
-        ("001", "shiva", "matriXO.service", "RUNNING", "#4ade80", "recommendation quality"),
-        ("002", "shiva", "amazon.roc_specialist", "RUNNING", "#4ade80", "since Oct 2026"),
+        ("001", "shiva", "amazon.roc_specialist", "PRIMARY", "#fbbf24", "day job · since Oct 2026"),
+        ("002", "shiva", "matriXO.service", "RUNNING", "#4ade80", "recommendation quality"),
         ("003", "shiva", "afterself", "SHIPPING", "#f472b6", "AI twin, live in production"),
         ("004", "shiva", "automapp", "HARDENING", "#fbbf24", "connector layer + docs"),
         ("005", "shiva", "devagentic.workshops", "RUNNING", "#4ade80", "agentic-AI series, DraperU India"),
@@ -836,10 +842,16 @@ def render_processes(data: dict) -> str:
                 f'<animate attributeName="height" values="{hv}" dur="{dur:.2f}s" repeatCount="indefinite"/>'
                 f'<animate attributeName="y" values="{yv}" dur="{dur:.2f}s" repeatCount="indefinite"/></rect>'
             )
-        stripe = (
-            f'<rect x="14" y="{y - 17}" width="{w - 28}" height="{lh}" fill="#ffffff" fill-opacity=".025"/>'
-            if i % 2 == 0 else ""
-        )
+        if state == "PRIMARY":
+            # htop's "selected row": the focused process gets the highlight bar
+            stripe = (
+                f'<rect x="14" y="{y - 17}" width="{w - 28}" height="{lh}" fill="#fbbf24" fill-opacity=".13"/>'
+                f'<rect x="14" y="{y - 17}" width="3" height="{lh}" fill="#fbbf24"/>'
+            )
+        elif i % 2 == 0:
+            stripe = f'<rect x="14" y="{y - 17}" width="{w - 28}" height="{lh}" fill="#ffffff" fill-opacity=".025"/>'
+        else:
+            stripe = ""
         user_c = "#f87171" if user == "root" else "#93c5fd"
         body.append(
             f'{stripe}<g font-family="{MONO}" font-size="13">'
@@ -867,7 +879,7 @@ def render_processes(data: dict) -> str:
         kx += kw + lw + 10
 
     return f"""
-<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="What I am doing now, shown as htop: matriXO, Amazon ROC Specialist, afterself, automapp, DevAgentic, Topmate, learning WebGL and agent evaluation, open to freelance">
+<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="What I am doing now, shown as htop: Amazon ROC Specialist (primary), matriXO, afterself, automapp, DevAgentic, Topmate, learning WebGL and agent evaluation, open to freelance">
   <defs>
     <clipPath id="win"><rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="12"/></clipPath>
     <linearGradient id="edge" x1="0" x2="1"><stop offset="0" stop-color="{ACCENT}"/><stop offset=".5" stop-color="{ACCENT2}"/><stop offset="1" stop-color="{DEEP}"/></linearGradient>
@@ -895,6 +907,145 @@ def render_processes(data: dict) -> str:
   {''.join(key_svg)}
   <rect class="blink" x="{kx + 4:.1f}" y="{fy - 13}" width="8" height="16" fill="{ACCENT}"/>
   <g clip-path="url(#win)">{_scanlines(w, h)}</g>
+</svg>
+"""
+
+
+def render_timeline(data: dict) -> str:
+    """Career as `git log --graph`. Main branch is the job history with Amazon
+    at HEAD; matriXO is a long-running branch that never merged (still
+    running); KPRIT branches off at the root and merges back as `graduated`.
+    Commits replay bottom-up, the way the history was actually written."""
+    w = 1000
+    top, step = 84, 36
+    X0, X1, X2 = 52, 84, 116                 # lanes: main, matriXO, kprit
+    C0, C1, C2 = "#fbbf24", "#c084fc", ACCENT
+    green, yellow = "#4ade80", "#fde047"
+
+    rows = [
+        # lane, refs, message, date, kind
+        (0, [("HEAD -> primary", ACCENT), ("amazon", green)], "feat(career): ROC Specialist @ Amazon", "Oct 2026 → now", "head"),
+        (0, [], "feat: Tech & Media Team Ambassador @ Dell Technologies India", "Mar–Jun 2026", "commit"),
+        (0, [("tag: graduated", yellow)], "merge: B.Tech CSE (AI & ML) @ KPRIT", "May 2026", "merge"),
+        (0, [], "feat: Media & Marketing @ Student Tribe · Prost. Campus Hero", "2025", "commit"),
+        (0, [], "feat: AI Intern Trainee @ Intel® Unnati", "Apr–Jul 2024", "commit"),
+        (0, [], "perf: Intern @ TurboHire · +20% operational efficiency", "2024", "commit"),
+        (0, [], "feat: Core Team @ Wission Talks", "2024", "commit"),
+        (0, [], "feat: Technical Lead @ OSSEB · IoT / Arduino", "Oct 2023 – Mar 2024", "commit"),
+        (1, [("matriXO", green)], "init(matriXO): Founder & Product Engineer · still running", "2023 → now", "branch"),
+        (0, [("kprit", green)], "init: B.Tech CSE (AI & ML) @ KPRIT", "Nov 2022", "root"),
+    ]
+    n = len(rows)
+    y = lambda i: top + i * step                                  # noqa: E731
+    h = y(n - 1) + 40
+    lane_x = (X0, X1, X2)
+    lane_c = (C0, C1, C2)
+
+    # Branch geometry
+    main_path = f"M{X0} {y(n - 1)} V{y(0)}"
+    edu_path = (
+        f"M{X0} {y(n - 1)} C{X0} {y(n - 1) - 16} {X2} {y(n - 1) - 16} {X2} {y(n - 1) - 30} "
+        f"V{y(2) + 30} C{X2} {y(2) + 16} {X0} {y(2) + 16} {X0} {y(2)}"
+    )
+    mtx_path = (
+        f"M{X0} {y(n - 1)} C{X0} {y(n - 1) - 18} {X1} {y(n - 2) + 18} {X1} {y(n - 2)} V{top - 34}"
+    )
+
+    def draw(path: str, color: str, delay: float) -> str:
+        return (
+            f'<path d="{path}" fill="none" stroke="{color}" stroke-width="2.4" stroke-linecap="round" '
+            f'pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" class="draw" '
+            f'style="animation-delay:{delay:.2f}s"/>'
+        )
+
+    graph = [
+        draw(edu_path, C2, 0.2),
+        draw(mtx_path, C1, 0.35),
+        draw(main_path, C0, 0.1),
+        # matriXO never merged: keep data flowing up its lane
+        f'<path d="M{X1} {y(n - 2)} V{top - 34}" fill="none" stroke="#f5d0fe" stroke-width="2" '
+        f'stroke-dasharray="3 14" stroke-linecap="round">'
+        f'<animate attributeName="stroke-dashoffset" values="0;-34" dur="1.1s" repeatCount="indefinite"/></path>',
+    ]
+
+    body = []
+    for i, (lane, refs, msg, date, kind) in enumerate(rows):
+        yy = y(i)
+        cx, color = lane_x[lane], lane_c[lane]
+        delay = 0.35 + (n - 1 - i) * 0.17
+        sha = hashlib.sha1(msg.encode("utf-8")).hexdigest()[:7]
+
+        if kind == "head":
+            node = (
+                f'<circle cx="{cx}" cy="{yy}" r="9" fill="none" stroke="{color}" stroke-width="2">'
+                f'<animate attributeName="r" values="9;20" dur="2s" repeatCount="indefinite"/>'
+                f'<animate attributeName="stroke-opacity" values=".8;0" dur="2s" repeatCount="indefinite"/></circle>'
+                f'<circle cx="{cx}" cy="{yy}" r="8" fill="{color}"/>'
+                f'<circle cx="{cx}" cy="{yy}" r="3" fill="#05070f"/>'
+            )
+        elif kind == "merge":
+            node = (
+                f'<circle cx="{cx}" cy="{yy}" r="7.5" fill="#05070f" stroke="{C2}" stroke-width="2.4"/>'
+                f'<circle cx="{cx}" cy="{yy}" r="3.4" fill="{color}"/>'
+            )
+        else:
+            node = f'<circle cx="{cx}" cy="{yy}" r="6" fill="#05070f" stroke="{color}" stroke-width="2.6"/>'
+
+        hl = ""
+        if kind == "head":
+            hl = (
+                f'<rect x="14" y="{yy - 17}" width="{w - 28}" height="34" rx="6" fill="{C0}" fill-opacity=".09"/>'
+                f'<rect x="14" y="{yy - 17}" width="3" height="34" rx="1.5" fill="{C0}"/>'
+            )
+
+        tx = 152
+        parts = [f'<text x="{tx}" y="{yy + 4.5}" font-family="{MONO}" font-size="13" fill="#ca8a04">{sha}</text>']
+        tx += 7 * 7.83 + 12
+        for label, rc in refs:
+            pw = len(label) * 7.1 + 16
+            parts.append(
+                f'<rect x="{tx:.1f}" y="{yy - 9.5}" width="{pw:.1f}" height="19" rx="9.5" fill="{rc}" fill-opacity=".14" stroke="{rc}" stroke-opacity=".9"/>'
+                f'<text x="{tx + pw / 2:.1f}" y="{yy + 4}" text-anchor="middle" font-family="{MONO}" font-size="11.5" font-weight="700" fill="{rc}">{esc(label)}</text>'
+            )
+            tx += pw + 7
+        if refs:
+            tx += 5
+        weight = ' font-weight="700"' if kind == "head" else ""
+        msg_c = "#ffffff" if kind == "head" else TEXT
+        parts.append(
+            f'<text x="{tx:.1f}" y="{yy + 4.5}" font-family="{MONO}" font-size="13"{weight} fill="{msg_c}">{esc(msg)}</text>'
+        )
+        date_c = C0 if kind == "head" else MUTED
+        parts.append(
+            f'<text x="{w - 26}" y="{yy + 4.5}" text-anchor="end" font-family="{MONO}" font-size="12" fill="{date_c}">{esc(date)}</text>'
+        )
+        body.append(f'<g class="row" style="animation-delay:{delay:.2f}s">{hl}{node}{"".join(parts)}</g>')
+
+    legend = "".join(
+        f'<circle cx="{lx}" cy="30" r="4.5" fill="{c}"/>'
+        f'<text x="{lx + 10}" y="34" font-family="{MONO}" font-size="11" fill="{MUTED}">{t}</text>'
+        for lx, c, t in ((w - 250, C0, "main"), (w - 196, C1, "matriXO"), (w - 112, C2, "kprit"))
+    )
+
+    return f"""
+<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Career as a git graph. HEAD: ROC Specialist at Amazon, Oct 2026 to now (primary). Earlier: Dell Technologies India ambassador, graduated B.Tech CSE (AI and ML) from KPRIT in May 2026, Student Tribe, Intel Unnati, TurboHire, Wission Talks, OSSEB. matriXO, founded 2023, is a long-running branch that is still running.">
+  <defs>
+    <linearGradient id="fadeup" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#05070f" stop-opacity="0"/><stop offset="1" stop-color="#05070f"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .draw {{ animation: draw 1.8s ease-out forwards; }}
+    @keyframes draw {{ to {{ stroke-dashoffset: 0; }} }}
+    .row {{ opacity: 0; animation: pop .5s ease-out forwards; }}
+    @keyframes pop {{ from {{ opacity: 0; transform: translateX(-10px); }} to {{ opacity: 1; transform: translateX(0); }} }}
+  </style>
+  {hud_frame(w, h, "git log --graph --oneline --career", title_y=34).replace('&#9613; git', '&#9613; $ git')}
+  {legend}
+  {''.join(graph)}
+  <rect x="{X1 - 8}" y="{top - 40}" width="16" height="22" fill="url(#fadeup)"/>
+  <text x="{X1 + 12}" y="{top - 24}" font-family="{MONO}" font-size="10.5" fill="{C1}">&#8593; still running</text>
+  {''.join(body)}
 </svg>
 """
 
@@ -959,6 +1110,7 @@ def main() -> int:
     write("orbit.svg", render_orbit(data))
     write("processes.svg", render_processes(data))
     write("divider.svg", render_divider(data))
+    write("timeline.svg", render_timeline(data))
     print("Done.")
     return 0
 
