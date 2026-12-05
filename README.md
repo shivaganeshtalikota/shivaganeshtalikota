@@ -222,15 +222,15 @@ The planner can only emit a workflow the DSL already allows, and the step list i
 ### pAIr — seven agents, one orchestrator
 
 ```mermaid
-flowchart LR
-    D[("310 policy docs<br/>FAISS · 768-d<br/>Gemini embeddings")]
-    Q["MSME query<br/>any of 15+ languages"] --> O{{"orchestrator"}}
-
+flowchart TB
+    Q["MSME query · any of 15+ languages"] --> O{{"orchestrator"}}
     O --> A1["1 · ingestion"] --> A2["2 · reasoning"] --> A3["3 · planning"] --> A4["4 · execution"]
     A4 --> A5["5 · verification"] --> A6["6 · explanation"] --> A7["7 · scoring"]
-    D <--> A2
-    D <--> A5
-    A7 --> R["scheme matches + citations<br/>CGTMSE · PMEGP · MUDRA ·<br/>Startup India · Udyam"]
+    A7 --> R["scheme matches + citations<br/>CGTMSE · PMEGP · MUDRA · Startup India · Udyam"]
+
+    D[("310 policy docs<br/>FAISS · 768-d<br/>Gemini embeddings")]
+    D <-.->|retrieve| A2
+    D <-.->|re-check source| A5
 
     style D fill:#312e81,stroke:#818cf8,color:#fff
     style A5 fill:#14532d,stroke:#22c55e,color:#fff
