@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="30" viewBox="0 0 1000 30" role="img" aria-label="section divider">
+  <defs>
+    <linearGradient id="rail" x1="0" x2="1">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity="0"/><stop offset=".2" stop-color="#22d3ee" stop-opacity=".7"/>
+      <stop offset=".8" stop-color="#f472b6" stop-opacity=".7"/><stop offset="1" stop-color="#f472b6" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="packet" x1="0" x2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".85" stop-color="#e0f2fe"/><stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+    <filter id="pg" x="-20%" y="-300%" width="140%" height="700%"><feGaussianBlur stdDeviation="2.2"/></filter>
+  </defs>
+  <rect x="0" y="14.4" width="1000" height="1.2" fill="url(#rail)"/>
+  <rect x="40" y="12.0" width="1" height="6" fill="#22d3ee" fill-opacity=".25"/><rect x="80" y="12.0" width="1" height="6" fill="#22d3ee" fill-opacity=".25"/><rect x="120" y="12.0" width="1" height="6" fill="#22d3ee" fill-opacity=".25"/><rect x="160" y="12.0" width="1" height="6" fill="#22d3ee" fill-opacity=".25"/><rect x="200" y="12.0" width="1" height="6" fill="#22d3ee" fill-opacity=".25"/><rect x="240" y="12.0" width="1" height="6" fill="#22d3ee" fill-opacity=".25"/><rect x="280" y="12.0" width="1" height="6" fill="#22d3ee" fill-opacity=".25"/><rect x="320" y="12.0" width="1" height="6" fill="#22d3ee" fill-opacity=".25"/><rect x="360" y="12.0" width="1" height="6" fill="#22d3ee" fill-opacity=".25"/><rect x="400" y="12.0" width="1" height="6" fill="#22d3ee" fill-opacity=".25"/><rect x="440" y="12.0" width="1" height="6" fill="#22d3ee" fill-opacity=".25"/><rect x="480" y="12.0" width="1" height="6" fill="#22d3ee" fill-opacity=".25"/><rect x="520" y="12.0" width="1" height="6" fill="#22d3ee" fill-opacity=".25"/><rect x="560" y="12.0" width="1" height="6" fill="#22d3ee" fill-opacity=".25"/><rect x="600" y="12.0" width="1" height="6" fill="#22d3ee" fill-opacity=".25"/><rect x="640" y="12.0" width="1" height="6" fill="#22d3ee" fill-opacity=".25"/><rect x="680" y="12.0" width="1" height="6" fill="#22d3ee" fill-opacity=".25"/><rect x="720" y="12.0" width="1" height="6" fill="#22d3ee" fill-opacity=".25"/><rect x="760" y="12.0" width="1" height="6" fill="#22d3ee" fill-opacity=".25"/><rect x="800" y="12.0" width="1" height="6" fill="#22d3ee" fill-opacity=".25"/><rect x="840" y="12.0" width="1" height="6" fill="#22d3ee" fill-opacity=".25"/><rect x="880" y="12.0" width="1" height="6" fill="#22d3ee" fill-opacity=".25"/><rect x="920" y="12.0" width="1" height="6" fill="#22d3ee" fill-opacity=".25"/><rect x="960" y="12.0" width="1" height="6" fill="#22d3ee" fill-opacity=".25"/>
+  <g>
+    <rect x="-120" y="13.5" width="120" height="3" rx="1.5" fill="url(#packet)" filter="url(#pg)"/>
+    <rect x="-120" y="14.0" width="120" height="2" rx="1" fill="url(#packet)"/>
+    <animateTransform attributeName="transform" type="translate" values="0 0;1120 0" dur="3.4s" repeatCount="indefinite"/>
+  </g>
+  <rect x="495.0" y="10.0" width="10" height="10" fill="#060a14" stroke="#f472b6" stroke-width="1.4" transform="rotate(45 500.0 15.0)">
+    <animate attributeName="stroke" values="#f472b6;#22d3ee;#f472b6" dur="3.4s" repeatCount="indefinite"/>
+  </rect>
+</svg>

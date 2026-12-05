@@ -8,39 +8,47 @@
     .s4 { animation-delay: 0.51s; }
     @keyframes pop { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
   </style>
-  <rect x="0.5" y="0.5" width="479" height="194" rx="10" fill="#0d1117" stroke="#26304a"/>
-  <text x="24" y="34" font-family="'Segoe UI',Ubuntu,'Helvetica Neue',Helvetica,sans-serif" font-size="15.5" font-weight="700" fill="#a78bfa">Languages</text>
-  <text x="24" y="52" font-family="'JetBrains Mono','Fira Code',ui-monospace,'SF Mono',Consolas,monospace" font-size="10.5" fill="#6b7280">by bytes written across public repos</text>
-  <rect x="24" y="74" width="432" height="12" rx="2" fill="#161b22"/>
-  <rect class="seg s0" x="24.00" y="74" width="237.58" height="12" rx="2" fill="#f1e05a"/>
-  <rect class="seg s1" x="263.08" y="74" width="87.73" height="12" rx="2" fill="#3178c6"/>
-  <rect class="seg s2" x="352.30" y="74" width="81.26" height="12" rx="2" fill="#3572A5"/>
+
+  <defs>
+    <pattern id="hudgrid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#ffffff" stroke-opacity="0.04"/></pattern>
+    <linearGradient id="hudline" x1="0" x2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset=".6" stop-color="#f472b6" stop-opacity=".6"/><stop offset="1" stop-color="#f472b6" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect x="0.5" y="0.5" width="479" height="194" rx="10" fill="#05070f" stroke="#1b2747"/>
+  <rect x="1" y="1" width="478" height="193" rx="10" fill="url(#hudgrid)"/>
+  <path d="M6 19V6H19" fill="none" stroke="#22d3ee" stroke-width="1.6" stroke-opacity="0.8"/><path d="M461 6H474V19" fill="none" stroke="#22d3ee" stroke-width="1.6" stroke-opacity="0.8"/><path d="M6 176V189H19" fill="none" stroke="#22d3ee" stroke-width="1.6" stroke-opacity="0.8"/><path d="M461 189H474V176" fill="none" stroke="#22d3ee" stroke-width="1.6" stroke-opacity="0.8"/>
+  <text x="24" y="34" font-family="'JetBrains Mono','Fira Code',ui-monospace,'SF Mono',Consolas,monospace" font-size="13.5" font-weight="700" letter-spacing="1.4" fill="#22d3ee">&#9613; LANGUAGES</text>
+  <text x="24" y="52" font-family="'JetBrains Mono','Fira Code',ui-monospace,'SF Mono',Consolas,monospace" font-size="10.5" fill="#7d8bab">by bytes written across public repos</text>
+  <rect x="24" y="59" width="432" height="1.2" fill="url(#hudline)"/>
+  <rect x="24" y="74" width="432" height="12" rx="2" fill="#111a30"/>
+  <rect class="seg s0" x="24.00" y="74" width="237.57" height="12" rx="2" fill="#f1e05a"/>
+  <rect class="seg s1" x="263.07" y="74" width="87.72" height="12" rx="2" fill="#3178c6"/>
+  <rect class="seg s2" x="352.29" y="74" width="81.27" height="12" rx="2" fill="#3572A5"/>
   <rect class="seg s3" x="435.06" y="74" width="14.44" height="12" rx="2" fill="#563d7c"/>
   <rect class="seg s4" x="451.01" y="74" width="3.49" height="12" rx="2" fill="#e34c26"/>
 
   <g class="seg s0">
     <circle cx="30" cy="114" r="4.5" fill="#f1e05a"/>
-    <text x="42" y="118" font-family="'Segoe UI',Ubuntu,'Helvetica Neue',Helvetica,sans-serif" font-size="12.5" fill="#e6edf3">JavaScript</text>
-    <text x="226" y="118" font-family="'JetBrains Mono','Fira Code',ui-monospace,'SF Mono',Consolas,monospace" font-size="12" fill="#8b949e" text-anchor="end">55.3%</text>
+    <text x="42" y="118" font-family="'Segoe UI',Ubuntu,'Helvetica Neue',Helvetica,sans-serif" font-size="12.5" fill="#e6f1ff">JavaScript</text>
+    <text x="226" y="118" font-family="'JetBrains Mono','Fira Code',ui-monospace,'SF Mono',Consolas,monospace" font-size="12" fill="#7d8bab" text-anchor="end">55.3%</text>
   </g>
   <g class="seg s1">
     <circle cx="254" cy="114" r="4.5" fill="#3178c6"/>
-    <text x="266" y="118" font-family="'Segoe UI',Ubuntu,'Helvetica Neue',Helvetica,sans-serif" font-size="12.5" fill="#e6edf3">TypeScript</text>
-    <text x="450" y="118" font-family="'JetBrains Mono','Fira Code',ui-monospace,'SF Mono',Consolas,monospace" font-size="12" fill="#8b949e" text-anchor="end">20.7%</text>
+    <text x="266" y="118" font-family="'Segoe UI',Ubuntu,'Helvetica Neue',Helvetica,sans-serif" font-size="12.5" fill="#e6f1ff">TypeScript</text>
+    <text x="450" y="118" font-family="'JetBrains Mono','Fira Code',ui-monospace,'SF Mono',Consolas,monospace" font-size="12" fill="#7d8bab" text-anchor="end">20.7%</text>
   </g>
   <g class="seg s2">
     <circle cx="30" cy="139" r="4.5" fill="#3572A5"/>
-    <text x="42" y="143" font-family="'Segoe UI',Ubuntu,'Helvetica Neue',Helvetica,sans-serif" font-size="12.5" fill="#e6edf3">Python</text>
-    <text x="226" y="143" font-family="'JetBrains Mono','Fira Code',ui-monospace,'SF Mono',Consolas,monospace" font-size="12" fill="#8b949e" text-anchor="end">19.2%</text>
+    <text x="42" y="143" font-family="'Segoe UI',Ubuntu,'Helvetica Neue',Helvetica,sans-serif" font-size="12.5" fill="#e6f1ff">Python</text>
+    <text x="226" y="143" font-family="'JetBrains Mono','Fira Code',ui-monospace,'SF Mono',Consolas,monospace" font-size="12" fill="#7d8bab" text-anchor="end">19.2%</text>
   </g>
   <g class="seg s3">
     <circle cx="254" cy="139" r="4.5" fill="#563d7c"/>
-    <text x="266" y="143" font-family="'Segoe UI',Ubuntu,'Helvetica Neue',Helvetica,sans-serif" font-size="12.5" fill="#e6edf3">CSS</text>
-    <text x="450" y="143" font-family="'JetBrains Mono','Fira Code',ui-monospace,'SF Mono',Consolas,monospace" font-size="12" fill="#8b949e" text-anchor="end">3.7%</text>
+    <text x="266" y="143" font-family="'Segoe UI',Ubuntu,'Helvetica Neue',Helvetica,sans-serif" font-size="12.5" fill="#e6f1ff">CSS</text>
+    <text x="450" y="143" font-family="'JetBrains Mono','Fira Code',ui-monospace,'SF Mono',Consolas,monospace" font-size="12" fill="#7d8bab" text-anchor="end">3.7%</text>
   </g>
   <g class="seg s4">
     <circle cx="30" cy="164" r="4.5" fill="#e34c26"/>
-    <text x="42" y="168" font-family="'Segoe UI',Ubuntu,'Helvetica Neue',Helvetica,sans-serif" font-size="12.5" fill="#e6edf3">HTML</text>
-    <text x="226" y="168" font-family="'JetBrains Mono','Fira Code',ui-monospace,'SF Mono',Consolas,monospace" font-size="12" fill="#8b949e" text-anchor="end">1.2%</text>
+    <text x="42" y="168" font-family="'Segoe UI',Ubuntu,'Helvetica Neue',Helvetica,sans-serif" font-size="12.5" fill="#e6f1ff">HTML</text>
+    <text x="226" y="168" font-family="'JetBrains Mono','Fira Code',ui-monospace,'SF Mono',Consolas,monospace" font-size="12" fill="#7d8bab" text-anchor="end">1.2%</text>
   </g>
 </svg>

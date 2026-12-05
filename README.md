@@ -15,32 +15,32 @@
 
 <br/>
 
-[![Portfolio](https://img.shields.io/badge/Portfolio-shivaganeshtalikota.vercel.app-4338ca?style=for-the-badge&logo=vercel&logoColor=white)](https://shivaganeshtalikota.vercel.app)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-shivaganesht-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/shivaganesht)
-[![Email](https://img.shields.io/badge/Email-shivaganesht@icloud.com-EA4335?style=for-the-badge&logo=maildotru&logoColor=white)](mailto:shivaganesht@icloud.com)
-[![Résumé](https://img.shields.io/badge/Résumé-PDF-0f172a?style=for-the-badge&logo=readdotcv&logoColor=white)](https://shivaganeshtalikota.vercel.app/Shiva-Ganesh-Talikota-Resume.pdf)
+[![Portfolio](https://img.shields.io/badge/Portfolio-shivaganeshtalikota.vercel.app-4338ca?style=for-the-badge&labelColor=05070f&logo=vercel&logoColor=white)](https://shivaganeshtalikota.vercel.app)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-shivaganesht-0A66C2?style=for-the-badge&labelColor=05070f&logo=linkedin&logoColor=white)](https://linkedin.com/in/shivaganesht)
+[![Email](https://img.shields.io/badge/Email-shivaganesht@icloud.com-EA4335?style=for-the-badge&labelColor=05070f&logo=maildotru&logoColor=white)](mailto:shivaganesht@icloud.com)
+[![Résumé](https://img.shields.io/badge/Résumé-PDF-0f172a?style=for-the-badge&labelColor=05070f&logo=readdotcv&logoColor=white)](https://shivaganeshtalikota.vercel.app/Shiva-Ganesh-Talikota-Resume.pdf)
 
 </div>
 
----
+<img width="100%" src="assets/divider.svg" alt="" />
 
 ## `$ whoami`
 
 ```console
-shiva@hyderabad:~$ neofetch --profile
-──────────────────────────────────────────────────────────────────────
-  name        Shiva Ganesh Talikota
-  role        Founder & Product Engineer @ matriXO   (2023 → now)
-  day job     ROC Specialist @ Amazon                (Oct 2026 → now)
-  location    Hyderabad, IN · UTC+05:30
-  degree      B.Tech CSE (AI & ML) · KPRIT · graduated May 2026
-  kernel      agentic AI · multi-agent systems · full-stack product
-  shell       TypeScript (strict) · Python 3.11 · Next.js · FastAPI
-  uptime      matriXO 99.9% · 2,000+ users served
-  packages    afterself · automapp · pAIr · matriXO · DevAgentic
-  speaks      Telugu · English · Hindi · French
-  status      ● open to full-time roles  ● taking freelance projects
-──────────────────────────────────────────────────────────────────────
+shiva@matrixo:~$ neofetch
+                        shiva@matrixo
+    ▄▄████████▄▄        ──────────────────────────────────────────────────
+   ███▀      ▀███       name      Shiva Ganesh Talikota
+   ███▄▄                role      Founder & Product Engineer @ matriXO (2023 → now)
+    ▀▀██████▄▄          day job   ROC Specialist @ Amazon (Oct 2026 → now)
+          ▀▀███         location  Hyderabad, IN · UTC+05:30
+   ███▄      ▄███       degree    B.Tech CSE (AI & ML) · KPRIT · May 2026
+    ▀▀████████▀▀        kernel    agentic AI · multi-agent systems · full-stack
+                        shell     TypeScript (strict) · Python 3.11 · Next.js · FastAPI
+                        uptime    matriXO 99.9% · 2,000+ users served
+                        packages  afterself · automapp · pAIr · matriXO · DevAgentic
+                        locale    te_IN · en_IN · hi_IN · fr_FR
+                        status    ● open to full-time roles  ● taking freelance
 ```
 
 I build AI systems that actually ship. I founded **[matriXO](https://matrixo.in)** in my second year of college to fix a problem I kept running into: you finish a degree with no real sense of which parts of it employers care about. matriXO lines what a student has covered against what job listings ask for, and points them at what's missing. I've engineered every part of it — product, architecture, code, releases — from zero to 2,000+ users. Since October 2026 I've also been a **ROC Specialist at Amazon**, and I keep building matriXO and my own products alongside it.
@@ -49,17 +49,17 @@ The work I like most sits underneath the product: **agent systems with hard boun
 
 <div align="center">
 
-![Users](https://img.shields.io/badge/matriXO-2%2C000%2B_users-7c3aed?style=flat-square)
-![Uptime](https://img.shields.io/badge/uptime-99.9%25-22c55e?style=flat-square)
-![SAP](https://img.shields.io/badge/SAP_Code_Unnati_4.0-Runner--Up-0FAAFF?style=flat-square&logo=sap&logoColor=white)
-![Amazon](https://img.shields.io/badge/Amazon-ROC_Specialist-FF9900?style=flat-square&logo=amazon&logoColor=white)
-![Microsoft](https://img.shields.io/badge/Microsoft-4×_speaker-5E5E5E?style=flat-square&logo=microsoft&logoColor=white)
-![Guinness](https://img.shields.io/badge/Agentathon_2025-Guinness_World_Record_event-f59e0b?style=flat-square)
-![Talks](https://img.shields.io/badge/talks_%26_events-20%2B-4338ca?style=flat-square)
+![Users](https://img.shields.io/badge/matriXO-2%2C000%2B_users-7c3aed?style=flat-square&labelColor=05070f)
+![Uptime](https://img.shields.io/badge/uptime-99.9%25-22c55e?style=flat-square&labelColor=05070f)
+![SAP](https://img.shields.io/badge/SAP_Code_Unnati_4.0-Runner--Up-0FAAFF?style=flat-square&labelColor=05070f&logo=sap&logoColor=white)
+![Amazon](https://img.shields.io/badge/Amazon-ROC_Specialist-FF9900?style=flat-square&labelColor=05070f&logo=amazon&logoColor=white)
+![Microsoft](https://img.shields.io/badge/Microsoft-4×_speaker-5E5E5E?style=flat-square&labelColor=05070f&logo=microsoft&logoColor=white)
+![Guinness](https://img.shields.io/badge/Agentathon_2025-Guinness_World_Record_event-f59e0b?style=flat-square&labelColor=05070f)
+![Talks](https://img.shields.io/badge/talks_%26_events-20%2B-4338ca?style=flat-square&labelColor=05070f)
 
 </div>
 
----
+<img width="100%" src="assets/divider.svg" alt="" />
 
 ## `> ls ./systems --featured`
 
@@ -192,13 +192,14 @@ A production site for a public figure, on its own domain. Real client work with 
 
 </details>
 
----
+<img width="100%" src="assets/divider.svg" alt="" />
 
 ## `> cat ./architecture/*.mmd`
 
 ### automapp — the model proposes, it never executes
 
 ```mermaid
+%%{init: {'theme':'base','themeVariables':{'background':'#05070f','primaryColor':'#0a0f1f','primaryTextColor':'#e6f1ff','primaryBorderColor':'#22d3ee','lineColor':'#f472b6','secondaryColor':'#0a0f1f','tertiaryColor':'#0a0f1f','clusterBkg':'#070a16','clusterBorder':'#a855f7','edgeLabelBackground':'#05070f','fontFamily':'ui-monospace, monospace'}}}%%
 flowchart LR
     U["💬 One sentence<br/>'save AI job emails<br/>to my tracker'"] --> P["LLM planner"]
 
@@ -224,6 +225,7 @@ The planner can only emit a workflow the DSL already allows, and the step list i
 ### pAIr — seven agents, one orchestrator
 
 ```mermaid
+%%{init: {'theme':'base','themeVariables':{'background':'#05070f','primaryColor':'#0a0f1f','primaryTextColor':'#e6f1ff','primaryBorderColor':'#22d3ee','lineColor':'#f472b6','secondaryColor':'#0a0f1f','tertiaryColor':'#0a0f1f','clusterBkg':'#070a16','clusterBorder':'#a855f7','edgeLabelBackground':'#05070f','fontFamily':'ui-monospace, monospace'}}}%%
 flowchart TB
     Q["MSME query · any of 15+ languages"] --> O{{"orchestrator"}}
     O --> A1["1 · ingestion"] --> A2["2 · reasoning"] --> A3["3 · planning"] --> A4["4 · execution"]
@@ -241,62 +243,71 @@ flowchart TB
 
 Verification is its own stage on purpose: an eligibility answer that reaches a small-business owner has to survive a second pass against the retrieved source before it's explained to them.
 
----
+<img width="100%" src="assets/divider.svg" alt="" />
 
 ## `> cat ./toolkit.json`
+
+<div align="center">
+<img width="100%" src="assets/orbit.svg" alt="Tech stack orbiting a core: agentic AI, multi-agent, RAG, FAISS, Gemini, Claude; Next.js, React, TypeScript, FastAPI, Node.js, Firebase, Postgres, Zod; Python, Java, Swift, Kotlin, Solidity, SQL, GCP, Azure, AWS, Vercel" />
+</div>
+
+<details>
+<summary><b><code>&gt; cat ./toolkit.json --verbose</code> — the full list</b></summary>
+
+<br/>
 
 <div align="center">
 
 **Languages**
 
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
-![Java](https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
-![SQL](https://img.shields.io/badge/SQL-336791?style=flat-square&logo=postgresql&logoColor=white)
-![Swift](https://img.shields.io/badge/Swift-F05138?style=flat-square&logo=swift&logoColor=white)
-![Kotlin](https://img.shields.io/badge/Kotlin-7F52FF?style=flat-square&logo=kotlin&logoColor=white)
-![C](https://img.shields.io/badge/C-A8B9CC?style=flat-square&logo=c&logoColor=black)
-![Solidity](https://img.shields.io/badge/Solidity-363636?style=flat-square&logo=solidity&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&labelColor=05070f&logo=python&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&labelColor=05070f&logo=typescript&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&labelColor=05070f&logo=javascript&logoColor=black)
+![Java](https://img.shields.io/badge/Java-ED8B00?style=flat-square&labelColor=05070f&logo=openjdk&logoColor=white)
+![SQL](https://img.shields.io/badge/SQL-336791?style=flat-square&labelColor=05070f&logo=postgresql&logoColor=white)
+![Swift](https://img.shields.io/badge/Swift-F05138?style=flat-square&labelColor=05070f&logo=swift&logoColor=white)
+![Kotlin](https://img.shields.io/badge/Kotlin-7F52FF?style=flat-square&labelColor=05070f&logo=kotlin&logoColor=white)
+![C](https://img.shields.io/badge/C-A8B9CC?style=flat-square&labelColor=05070f&logo=c&logoColor=black)
+![Solidity](https://img.shields.io/badge/Solidity-363636?style=flat-square&labelColor=05070f&logo=solidity&logoColor=white)
 
 **Web & software engineering**
 
-![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white)
-![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)
-![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white)
-![Tailwind](https://img.shields.io/badge/Tailwind_v4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
-![Zod](https://img.shields.io/badge/Zod-3E67B1?style=flat-square&logo=zod&logoColor=white)
-![Drizzle](https://img.shields.io/badge/Drizzle_ORM-C5F74F?style=flat-square&logo=drizzle&logoColor=black)
-![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)
+![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat-square&labelColor=05070f&logo=nextdotjs&logoColor=white)
+![React](https://img.shields.io/badge/React-20232A?style=flat-square&labelColor=05070f&logo=react&logoColor=61DAFB)
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&labelColor=05070f&logo=nodedotjs&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&labelColor=05070f&logo=fastapi&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&labelColor=05070f&logo=vite&logoColor=white)
+![Tailwind](https://img.shields.io/badge/Tailwind_v4-06B6D4?style=flat-square&labelColor=05070f&logo=tailwindcss&logoColor=white)
+![Zod](https://img.shields.io/badge/Zod-3E67B1?style=flat-square&labelColor=05070f&logo=zod&logoColor=white)
+![Drizzle](https://img.shields.io/badge/Drizzle_ORM-C5F74F?style=flat-square&labelColor=05070f&logo=drizzle&logoColor=black)
+![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&labelColor=05070f&logo=githubactions&logoColor=white)
 
 **AI & data**
 
-![Gemini](https://img.shields.io/badge/Gemini_2.5-8E75B2?style=flat-square&logo=googlegemini&logoColor=white)
-![FAISS](https://img.shields.io/badge/FAISS-0467DF?style=flat-square&logo=meta&logoColor=white)
-![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)
-![TensorFlow](https://img.shields.io/badge/TensorFlow-FF6F00?style=flat-square&logo=tensorflow&logoColor=white)
-![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white)
-![OpenCV](https://img.shields.io/badge/OpenCV-5C3EE8?style=flat-square&logo=opencv&logoColor=white)
+![Gemini](https://img.shields.io/badge/Gemini_2.5-8E75B2?style=flat-square&labelColor=05070f&logo=googlegemini&logoColor=white)
+![FAISS](https://img.shields.io/badge/FAISS-0467DF?style=flat-square&labelColor=05070f&logo=meta&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&labelColor=05070f&logo=pytorch&logoColor=white)
+![TensorFlow](https://img.shields.io/badge/TensorFlow-FF6F00?style=flat-square&labelColor=05070f&logo=tensorflow&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=flat-square&labelColor=05070f&logo=scikitlearn&logoColor=white)
+![OpenCV](https://img.shields.io/badge/OpenCV-5C3EE8?style=flat-square&labelColor=05070f&logo=opencv&logoColor=white)
 
 **Cloud & databases**
 
-![Firebase](https://img.shields.io/badge/Firebase-DD2C00?style=flat-square&logo=firebase&logoColor=white)
-![Google Cloud](https://img.shields.io/badge/Google_Cloud-4285F4?style=flat-square&logo=googlecloud&logoColor=white)
-![Azure](https://img.shields.io/badge/Azure-0078D4?style=flat-square&logo=microsoftazure&logoColor=white)
-![AWS](https://img.shields.io/badge/AWS-232F3E?style=flat-square&logo=amazonwebservices&logoColor=white)
-![Turso](https://img.shields.io/badge/Turso-4FF8D2?style=flat-square&logo=turso&logoColor=black)
-![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=flat-square&logo=mongodb&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white)
-![Vercel](https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white)
+![Firebase](https://img.shields.io/badge/Firebase-DD2C00?style=flat-square&labelColor=05070f&logo=firebase&logoColor=white)
+![Google Cloud](https://img.shields.io/badge/Google_Cloud-4285F4?style=flat-square&labelColor=05070f&logo=googlecloud&logoColor=white)
+![Azure](https://img.shields.io/badge/Azure-0078D4?style=flat-square&labelColor=05070f&logo=microsoftazure&logoColor=white)
+![AWS](https://img.shields.io/badge/AWS-232F3E?style=flat-square&labelColor=05070f&logo=amazonwebservices&logoColor=white)
+![Turso](https://img.shields.io/badge/Turso-4FF8D2?style=flat-square&labelColor=05070f&logo=turso&logoColor=black)
+![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=flat-square&labelColor=05070f&logo=mongodb&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&labelColor=05070f&logo=mysql&logoColor=white)
+![Vercel](https://img.shields.io/badge/Vercel-000000?style=flat-square&labelColor=05070f&logo=vercel&logoColor=white)
 
 **Web3**
 
-![Solidity](https://img.shields.io/badge/Smart_contracts-363636?style=flat-square&logo=solidity&logoColor=white)
-![ERC-1155](https://img.shields.io/badge/ERC--1155-3C3C3D?style=flat-square&logo=ethereum&logoColor=white)
-![Avalanche](https://img.shields.io/badge/Avalanche-E84142?style=flat-square&logo=avalanche&logoColor=white)
-![Algorand](https://img.shields.io/badge/Algorand-000000?style=flat-square&logo=algorand&logoColor=white)
+![Solidity](https://img.shields.io/badge/Smart_contracts-363636?style=flat-square&labelColor=05070f&logo=solidity&logoColor=white)
+![ERC-1155](https://img.shields.io/badge/ERC--1155-3C3C3D?style=flat-square&labelColor=05070f&logo=ethereum&logoColor=white)
+![Avalanche](https://img.shields.io/badge/Avalanche-E84142?style=flat-square&labelColor=05070f&logo=avalanche&logoColor=white)
+![Algorand](https://img.shields.io/badge/Algorand-000000?style=flat-square&labelColor=05070f&logo=algorand&logoColor=white)
 
 **Concepts I work in**
 
@@ -304,7 +315,9 @@ Verification is its own stage on purpose: an eligibility answer that reaches a s
 
 </div>
 
----
+</details>
+
+<img width="100%" src="assets/divider.svg" alt="" />
 
 ## `> git log --experience`
 
@@ -338,7 +351,7 @@ Verification is its own stage on purpose: an eligibility answer that reaches a s
 
 </details>
 
----
+<img width="100%" src="assets/divider.svg" alt="" />
 
 ## `> cat ./talks.log`
 
@@ -356,7 +369,7 @@ Verification is its own stage on purpose: an eligibility answer that reaches a s
 
 Full list with photos → [shivaganeshtalikota.vercel.app/speaking](https://shivaganeshtalikota.vercel.app/speaking)
 
----
+<img width="100%" src="assets/divider.svg" alt="" />
 
 ## `> gh api /users/shivaganeshtalikota`
 
@@ -371,25 +384,17 @@ Full list with photos → [shivaganeshtalikota.vercel.app/speaking](https://shiv
 
 </div>
 
----
+<img width="100%" src="assets/divider.svg" alt="" />
 
-## `> cat ./now.md`
+## `> htop --user shiva`
 
 *In the spirit of [nownownow.com](https://nownownow.com) — mirrors [/now](https://shivaganeshtalikota.vercel.app/now) on my site.*
 
-```yaml
-building:
-  - automapp: hardening the connector layer, writing the docs I keep wishing existed
-  - matriXO:  recommendation quality
-running:
-  - DevAgentic workshops at DraperU India
-  - 1:1 sessions on Topmate — mostly students chasing a first role
-learning:
-  - WebGL by hand, no library (the hero on my site came out of this)
-  - evaluation for agent systems — still mostly an unsolved mess
-```
+<div align="center">
+<img width="100%" src="assets/processes.svg" alt="What I am doing now, as htop: matriXO, Amazon ROC Specialist, afterself, automapp, DevAgentic workshops, Topmate mentoring, learning WebGL and agent evaluation, open to freelance" />
+</div>
 
----
+<img width="100%" src="assets/divider.svg" alt="" />
 
 ## `> ./contact --open-to`
 
@@ -405,9 +410,9 @@ learning:
 
 <div align="center">
 
-[![Work with me](https://img.shields.io/badge/Work_with_me-shivaganeshtalikota.vercel.app-4338ca?style=for-the-badge&logo=vercel&logoColor=white)](https://shivaganeshtalikota.vercel.app/work-with-me)
-[![Freelance](https://img.shields.io/badge/Freelance-start_a_project-22c55e?style=for-the-badge&logo=upwork&logoColor=white)](mailto:shivaganesht@icloud.com?subject=Freelance%20project)
-[![Topmate](https://img.shields.io/badge/Topmate-book_a_1%3A1_·_5★-E44332?style=for-the-badge)](https://topmate.io/shivaganesht)
+[![Work with me](https://img.shields.io/badge/Work_with_me-shivaganeshtalikota.vercel.app-4338ca?style=for-the-badge&labelColor=05070f&logo=vercel&logoColor=white)](https://shivaganeshtalikota.vercel.app/work-with-me)
+[![Freelance](https://img.shields.io/badge/Freelance-start_a_project-22c55e?style=for-the-badge&labelColor=05070f&logo=upwork&logoColor=white)](mailto:shivaganesht@icloud.com?subject=Freelance%20project)
+[![Topmate](https://img.shields.io/badge/Topmate-book_a_1%3A1_·_5★-E44332?style=for-the-badge&labelColor=05070f)](https://topmate.io/shivaganesht)
 
 </div>
 
@@ -435,16 +440,16 @@ My earlier account **[@shivaganesht](https://github.com/shivaganesht)** — whic
 
 </details>
 
----
+<img width="100%" src="assets/divider.svg" alt="" />
 
 <div align="center">
 
-[![Portfolio](https://img.shields.io/badge/Portfolio-shivaganeshtalikota.vercel.app-4338ca?style=for-the-badge&logo=vercel&logoColor=white)](https://shivaganeshtalikota.vercel.app)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-shivaganesht-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/shivaganesht)
-[![Instagram](https://img.shields.io/badge/Instagram-shivaganesh.speaks-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://instagram.com/shivaganesh.speaks)
-[![Topmate](https://img.shields.io/badge/Topmate-shivaganesht-E44332?style=for-the-badge)](https://topmate.io/shivaganesht)
-[![matriXO](https://img.shields.io/badge/matriXO-matrixo.in-7c3aed?style=for-the-badge&logo=googlechrome&logoColor=white)](https://matrixo.in)
-[![Email](https://img.shields.io/badge/Email-shivaganesht@icloud.com-EA4335?style=for-the-badge&logo=maildotru&logoColor=white)](mailto:shivaganesht@icloud.com)
+[![Portfolio](https://img.shields.io/badge/Portfolio-shivaganeshtalikota.vercel.app-4338ca?style=for-the-badge&labelColor=05070f&logo=vercel&logoColor=white)](https://shivaganeshtalikota.vercel.app)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-shivaganesht-0A66C2?style=for-the-badge&labelColor=05070f&logo=linkedin&logoColor=white)](https://linkedin.com/in/shivaganesht)
+[![Instagram](https://img.shields.io/badge/Instagram-shivaganesh.speaks-E4405F?style=for-the-badge&labelColor=05070f&logo=instagram&logoColor=white)](https://instagram.com/shivaganesh.speaks)
+[![Topmate](https://img.shields.io/badge/Topmate-shivaganesht-E44332?style=for-the-badge&labelColor=05070f)](https://topmate.io/shivaganesht)
+[![matriXO](https://img.shields.io/badge/matriXO-matrixo.in-7c3aed?style=for-the-badge&labelColor=05070f&logo=googlechrome&logoColor=white)](https://matrixo.in)
+[![Email](https://img.shields.io/badge/Email-shivaganesht@icloud.com-EA4335?style=for-the-badge&labelColor=05070f&logo=maildotru&logoColor=white)](mailto:shivaganesht@icloud.com)
 
 <br/>
 

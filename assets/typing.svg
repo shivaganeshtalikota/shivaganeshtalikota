@@ -1,119 +1,53 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="46" viewBox="0 0 760 46" role="img" aria-label="$ whoami  -&gt;  founder &amp; product engineer / matriXO: 0 -&gt; 2,000+ users @ 99.9% uptime / the model proposes. it never executes. / 7 agents x 310 docs x 15+ languages / TypeScript · Python · Next.js · FastAPI / open to full-time roles + freelance work">
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="332" viewBox="0 0 1000 332" role="img" aria-label="Terminal boot log: matriXO, afterself, automapp, pAIr, Amazon ROC Specialist, open to freelance">
+  <defs>
+    <clipPath id="win"><rect x="1" y="1" width="998" height="330" rx="12"/></clipPath>
+    <clipPath id="cmdclip"><rect x="171.3" y="64" width="0" height="26"/></clipPath>
+    <linearGradient id="bar" x1="0" x2="1"><stop offset="0" stop-color="#0f172a"/><stop offset="1" stop-color="#111827"/></linearGradient>
+    <linearGradient id="edge" x1="0" x2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset=".5" stop-color="#f472b6"/><stop offset="1" stop-color="#a855f7"/></linearGradient>
+    <pattern id="scan" width="4" height="3" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#000" fill-opacity="0.28"/></pattern><linearGradient id="scanbar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity="0.07"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  </defs>
   <style>
-    #clip0 rect { animation: type0 21.6s steps(40,end) infinite; }
-    @keyframes type0 {
-      0%, 0.000% { width: 0; }
-      6.944%, 13.889% { width: 444.0px; }
-      16.667%, 100% { width: 0; }
-    }
-    #cur0 { opacity: 0; animation: cur0 21.6s steps(40,end) infinite; }
-    @keyframes cur0 {
-      0%, 0.000% { opacity: 0; transform: translateX(0); }
-      0.001% { opacity: 1; transform: translateX(0); }
-      6.944%, 13.889% { opacity: 1; transform: translateX(444.0px); }
-      16.666% { opacity: 1; transform: translateX(0); }
-      16.667%, 100% { opacity: 0; transform: translateX(0); }
-    }
-    #clip1 rect { animation: type1 21.6s steps(41,end) infinite; }
-    @keyframes type1 {
-      0%, 16.667% { width: 0; }
-      23.611%, 30.556% { width: 455.1px; }
-      33.333%, 100% { width: 0; }
-    }
-    #cur1 { opacity: 0; animation: cur1 21.6s steps(41,end) infinite; }
-    @keyframes cur1 {
-      0%, 16.667% { opacity: 0; transform: translateX(0); }
-      16.668% { opacity: 1; transform: translateX(0); }
-      23.611%, 30.556% { opacity: 1; transform: translateX(455.1px); }
-      33.332% { opacity: 1; transform: translateX(0); }
-      33.333%, 100% { opacity: 0; transform: translateX(0); }
-    }
-    #clip2 rect { animation: type2 21.6s steps(38,end) infinite; }
-    @keyframes type2 {
-      0%, 33.333% { width: 0; }
-      40.278%, 47.222% { width: 421.8px; }
-      50.000%, 100% { width: 0; }
-    }
-    #cur2 { opacity: 0; animation: cur2 21.6s steps(38,end) infinite; }
-    @keyframes cur2 {
-      0%, 33.333% { opacity: 0; transform: translateX(0); }
-      33.334% { opacity: 1; transform: translateX(0); }
-      40.278%, 47.222% { opacity: 1; transform: translateX(421.8px); }
-      49.999% { opacity: 1; transform: translateX(0); }
-      50.000%, 100% { opacity: 0; transform: translateX(0); }
-    }
-    #clip3 rect { animation: type3 21.6s steps(35,end) infinite; }
-    @keyframes type3 {
-      0%, 50.000% { width: 0; }
-      56.944%, 63.889% { width: 388.5px; }
-      66.667%, 100% { width: 0; }
-    }
-    #cur3 { opacity: 0; animation: cur3 21.6s steps(35,end) infinite; }
-    @keyframes cur3 {
-      0%, 50.000% { opacity: 0; transform: translateX(0); }
-      50.001% { opacity: 1; transform: translateX(0); }
-      56.944%, 63.889% { opacity: 1; transform: translateX(388.5px); }
-      66.666% { opacity: 1; transform: translateX(0); }
-      66.667%, 100% { opacity: 0; transform: translateX(0); }
-    }
-    #clip4 rect { animation: type4 21.6s steps(39,end) infinite; }
-    @keyframes type4 {
-      0%, 66.667% { width: 0; }
-      73.611%, 80.556% { width: 432.9px; }
-      83.333%, 100% { width: 0; }
-    }
-    #cur4 { opacity: 0; animation: cur4 21.6s steps(39,end) infinite; }
-    @keyframes cur4 {
-      0%, 66.667% { opacity: 0; transform: translateX(0); }
-      66.668% { opacity: 1; transform: translateX(0); }
-      73.611%, 80.556% { opacity: 1; transform: translateX(432.9px); }
-      83.332% { opacity: 1; transform: translateX(0); }
-      83.333%, 100% { opacity: 0; transform: translateX(0); }
-    }
-    #clip5 rect { animation: type5 21.6s steps(40,end) infinite; }
-    @keyframes type5 {
-      0%, 83.333% { width: 0; }
-      90.278%, 97.222% { width: 444.0px; }
-      100.000%, 100% { width: 0; }
-    }
-    #cur5 { opacity: 0; animation: cur5 21.6s steps(40,end) infinite; }
-    @keyframes cur5 {
-      0%, 83.333% { opacity: 0; transform: translateX(0); }
-      83.334% { opacity: 1; transform: translateX(0); }
-      90.278%, 97.222% { opacity: 1; transform: translateX(444.0px); }
-      99.999% { opacity: 1; transform: translateX(0); }
-      100.000%, 100% { opacity: 0; transform: translateX(0); }
-    }
+        .scene { animation: scene 15.0s linear infinite; }
+    @keyframes scene { 0%, 90% { opacity: 1; } 94%, 100% { opacity: 0; } }
+    #cmdclip rect { animation: typecmd 15.0s steps(26,end) infinite; }
+    @keyframes typecmd { 0%, 4.67% { width: 0; } 15.33%, 100% { width: 219.2px; } }
+    .cur1 { animation: cur1move 15.0s steps(26,end) infinite, cur1hide 15.0s linear infinite; }
+    @keyframes cur1move { 0%, 4.67% { transform: translateX(0); } 15.33%, 100% { transform: translateX(219.2px); } }
+    @keyframes cur1hide { 0%, 18.00% { opacity: 1; } 18.01%, 100% { opacity: 0; } }
+    .blink { animation: blink 1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    .l0 { opacity: 0; animation: l0 15.0s linear infinite; }
+    @keyframes l0 { 0%, 18.00% { opacity: 0; } 18.01%, 100% { opacity: 1; } }
+    .l1 { opacity: 0; animation: l1 15.0s linear infinite; }
+    @keyframes l1 { 0%, 21.67% { opacity: 0; } 21.68%, 100% { opacity: 1; } }
+    .l2 { opacity: 0; animation: l2 15.0s linear infinite; }
+    @keyframes l2 { 0%, 25.33% { opacity: 0; } 25.34%, 100% { opacity: 1; } }
+    .l3 { opacity: 0; animation: l3 15.0s linear infinite; }
+    @keyframes l3 { 0%, 29.00% { opacity: 0; } 29.01%, 100% { opacity: 1; } }
+    .l4 { opacity: 0; animation: l4 15.0s linear infinite; }
+    @keyframes l4 { 0%, 32.67% { opacity: 0; } 32.68%, 100% { opacity: 1; } }
+    .l5 { opacity: 0; animation: l5 15.0s linear infinite; }
+    @keyframes l5 { 0%, 36.33% { opacity: 0; } 36.34%, 100% { opacity: 1; } }
+    .l6 { opacity: 0; animation: l6 15.0s linear infinite; }
+    @keyframes l6 { 0%, 40.00% { opacity: 0; } 40.01%, 100% { opacity: 1; } }
+    .lf { opacity: 0; animation: lf 15.0s linear infinite; }
+    @keyframes lf { 0%, 43.00% { opacity: 0; } 43.01%, 100% { opacity: 1; } }
   </style>
-  
-  <clipPath id="clip0"><rect x="0" y="0" width="0" height="46"/></clipPath>
-  <g clip-path="url(#clip0)">
-    <text x="0" y="30" font-family="'JetBrains Mono','Fira Code',ui-monospace,'SF Mono',Consolas,monospace" font-size="17" font-weight="600" fill="#a78bfa">$ whoami  -&gt;  founder &amp; product engineer</text>
+  <rect x="1" y="1" width="998" height="330" rx="12" fill="#060a14" stroke="url(#edge)" stroke-width="1.5"/>
+  <path d="M1 13 a12 12 0 0 1 12 -12 H987 a12 12 0 0 1 12 12 V38 H1 Z" fill="url(#bar)"/>
+  <line x1="1" y1="38" x2="999" y2="38" stroke="#1e293b"/>
+  <circle cx="24" cy="20" r="6" fill="#ff5f57"/><circle cx="44" cy="20" r="6" fill="#febc2e"/><circle cx="64" cy="20" r="6" fill="#28c840"/>
+  <text x="500.0" y="24" text-anchor="middle" font-family="'JetBrains Mono','Fira Code',ui-monospace,'SF Mono',Consolas,monospace" font-size="12" fill="#7d8bab">shiva@matrixo: ~/profile &#8212; zsh &#8212; 120&#215;32</text>
+
+  <g class="scene">
+    <text x="28" y="82" xml:space="preserve" font-family="'JetBrains Mono','Fira Code',ui-monospace,'SF Mono',Consolas,monospace" font-size="14"><tspan fill="#4ade80" font-weight="700">shiva@matrixo</tspan><tspan fill="#7d8bab">:</tspan><tspan fill="#22d3ee">~</tspan><tspan fill="#7d8bab">$ </tspan></text>
+    <g clip-path="url(#cmdclip)"><text x="171.3" y="82" font-family="'JetBrains Mono','Fira Code',ui-monospace,'SF Mono',Consolas,monospace" font-size="14" fill="#e6f1ff">./boot --profile --verbose</text></g>
+    <g class="cur1"><rect x="171.3" y="69" width="8" height="17" fill="#22d3ee"/></g>
+    <text class="l0" x="28" y="109" xml:space="preserve" font-family="'JetBrains Mono','Fira Code',ui-monospace,'SF Mono',Consolas,monospace" font-size="14"><tspan fill="#4ade80" font-weight="700">[ OK ]</tspan><tspan fill="#e6f1ff"> mount /dev/brain </tspan><tspan fill="#334155">........</tspan><tspan fill="#22d3ee"> agentic AI · multi-agent systems · RAG</tspan></text><text class="l1" x="28" y="136" xml:space="preserve" font-family="'JetBrains Mono','Fira Code',ui-monospace,'SF Mono',Consolas,monospace" font-size="14"><tspan fill="#4ade80" font-weight="700">[ OK ]</tspan><tspan fill="#e6f1ff"> matriXO.service </tspan><tspan fill="#334155">.........</tspan><tspan fill="#22d3ee"> active · 2,000+ users · 99.9% uptime</tspan></text><text class="l2" x="28" y="163" xml:space="preserve" font-family="'JetBrains Mono','Fira Code',ui-monospace,'SF Mono',Consolas,monospace" font-size="14"><tspan fill="#4ade80" font-weight="700">[ OK ]</tspan><tspan fill="#e6f1ff"> afterself.service </tspan><tspan fill="#334155">.......</tspan><tspan fill="#22d3ee"> AI twin · per-twin AES-256-GCM keys</tspan></text><text class="l3" x="28" y="190" xml:space="preserve" font-family="'JetBrains Mono','Fira Code',ui-monospace,'SF Mono',Consolas,monospace" font-size="14"><tspan fill="#4ade80" font-weight="700">[ OK ]</tspan><tspan fill="#e6f1ff"> automapp.policy </tspan><tspan fill="#334155">.........</tspan><tspan fill="#fde68a"> assert model.proposes() and not model.executes()</tspan></text><text class="l4" x="28" y="217" xml:space="preserve" font-family="'JetBrains Mono','Fira Code',ui-monospace,'SF Mono',Consolas,monospace" font-size="14"><tspan fill="#4ade80" font-weight="700">[ OK ]</tspan><tspan fill="#e6f1ff"> pAIr.agents[7] </tspan><tspan fill="#334155">..........</tspan><tspan fill="#22d3ee"> 310 docs · FAISS · 15+ languages · SAP runner-up</tspan></text><text class="l5" x="28" y="244" xml:space="preserve" font-family="'JetBrains Mono','Fira Code',ui-monospace,'SF Mono',Consolas,monospace" font-size="14"><tspan fill="#60a5fa" font-weight="700">[INFO]</tspan><tspan fill="#e6f1ff"> amazon.roc_specialist </tspan><tspan fill="#334155">...</tspan><tspan fill="#fbbf24"> running since Oct 2026</tspan></text><text class="l6" x="28" y="271" xml:space="preserve" font-family="'JetBrains Mono','Fira Code',ui-monospace,'SF Mono',Consolas,monospace" font-size="14"><tspan fill="#f472b6" font-weight="700">[LIVE]</tspan><tspan fill="#e6f1ff"> freelance.socket </tspan><tspan fill="#334155">........</tspan><tspan fill="#f472b6"> listening · shivaganesht@icloud.com</tspan></text>
+    <g class="lf">
+      <text x="28" y="298" xml:space="preserve" font-family="'JetBrains Mono','Fira Code',ui-monospace,'SF Mono',Consolas,monospace" font-size="14"><tspan fill="#4ade80" font-weight="700">shiva@matrixo</tspan><tspan fill="#7d8bab">:</tspan><tspan fill="#22d3ee">~</tspan><tspan fill="#7d8bab">$ </tspan></text>
+      <rect class="blink" x="171.3" y="285" width="8" height="17" fill="#22d3ee"/>
+    </g>
   </g>
-  <rect id="cur0" x="0" y="12" width="2" height="22" fill="#818cf8"/>
-  <clipPath id="clip1"><rect x="0" y="0" width="0" height="46"/></clipPath>
-  <g clip-path="url(#clip1)">
-    <text x="0" y="30" font-family="'JetBrains Mono','Fira Code',ui-monospace,'SF Mono',Consolas,monospace" font-size="17" font-weight="600" fill="#a78bfa">matriXO: 0 -&gt; 2,000+ users @ 99.9% uptime</text>
-  </g>
-  <rect id="cur1" x="0" y="12" width="2" height="22" fill="#818cf8"/>
-  <clipPath id="clip2"><rect x="0" y="0" width="0" height="46"/></clipPath>
-  <g clip-path="url(#clip2)">
-    <text x="0" y="30" font-family="'JetBrains Mono','Fira Code',ui-monospace,'SF Mono',Consolas,monospace" font-size="17" font-weight="600" fill="#a78bfa">the model proposes. it never executes.</text>
-  </g>
-  <rect id="cur2" x="0" y="12" width="2" height="22" fill="#818cf8"/>
-  <clipPath id="clip3"><rect x="0" y="0" width="0" height="46"/></clipPath>
-  <g clip-path="url(#clip3)">
-    <text x="0" y="30" font-family="'JetBrains Mono','Fira Code',ui-monospace,'SF Mono',Consolas,monospace" font-size="17" font-weight="600" fill="#a78bfa">7 agents x 310 docs x 15+ languages</text>
-  </g>
-  <rect id="cur3" x="0" y="12" width="2" height="22" fill="#818cf8"/>
-  <clipPath id="clip4"><rect x="0" y="0" width="0" height="46"/></clipPath>
-  <g clip-path="url(#clip4)">
-    <text x="0" y="30" font-family="'JetBrains Mono','Fira Code',ui-monospace,'SF Mono',Consolas,monospace" font-size="17" font-weight="600" fill="#a78bfa">TypeScript · Python · Next.js · FastAPI</text>
-  </g>
-  <rect id="cur4" x="0" y="12" width="2" height="22" fill="#818cf8"/>
-  <clipPath id="clip5"><rect x="0" y="0" width="0" height="46"/></clipPath>
-  <g clip-path="url(#clip5)">
-    <text x="0" y="30" font-family="'JetBrains Mono','Fira Code',ui-monospace,'SF Mono',Consolas,monospace" font-size="17" font-weight="600" fill="#a78bfa">open to full-time roles + freelance work</text>
-  </g>
-  <rect id="cur5" x="0" y="12" width="2" height="22" fill="#818cf8"/>
+  <g clip-path="url(#win)"><rect width="1000" height="332" fill="url(#scan)"/><rect x="0" y="-80" width="1000" height="80" fill="url(#scanbar)"><animate attributeName="y" values="-80;332" dur="6.5s" repeatCount="indefinite"/></rect></g>
 </svg>

@@ -20,7 +20,9 @@ to get the higher rate limit in Actions.
 from __future__ import annotations
 
 import json
+import math
 import os
+import random
 import re
 import sys
 import urllib.error
@@ -35,13 +37,13 @@ OUT = ROOT / "assets"
 
 # Palette — matches the README's indigo/violet scheme, tuned to read on both
 # GitHub themes (the cards carry their own dark background).
-BG = "#0d1117"
-BORDER = "#26304a"
-TEXT = "#e6edf3"
-MUTED = "#8b949e"
-ACCENT = "#a78bfa"
-ACCENT2 = "#818cf8"
-DEEP = "#7c3aed"
+BG = "#05070f"
+BORDER = "#1b2747"
+TEXT = "#e6f1ff"
+MUTED = "#7d8bab"
+ACCENT = "#22d3ee"      # neon cyan
+ACCENT2 = "#f472b6"     # neon pink
+DEEP = "#a855f7"        # violet
 
 FONT = "'Segoe UI',Ubuntu,'Helvetica Neue',Helvetica,sans-serif"
 MONO = "'JetBrains Mono','Fira Code',ui-monospace,'SF Mono',Consolas,monospace"
@@ -177,119 +179,329 @@ def write(name: str, svg: str) -> None:
     print(f"  wrote {path.relative_to(ROOT)}  ({path.stat().st_size:,} bytes)")
 
 
+def _stars(n: int, w: float, h: float, seed: int) -> str:
+    """Twinkling starfield. Seeded, so the SVG is byte-stable between runs and
+    the daily Action only commits when real data changes."""
+    rnd = random.Random(seed)
+    out = []
+    for _ in range(n):
+        x, y = rnd.uniform(0, w), rnd.uniform(0, h)
+        r = rnd.choice((0.6, 0.8, 1.0, 1.3))
+        dur, beg = rnd.uniform(2.5, 6.0), rnd.uniform(0, 6)
+        out.append(
+            f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="#dbeafe">'
+            f'<animate attributeName="opacity" values=".12;1;.12" dur="{dur:.1f}s" '
+            f'begin="-{beg:.1f}s" repeatCount="indefinite"/></circle>'
+        )
+    return "".join(out)
+
+
+def _grid_floor(w: float, horizon: float, bottom: float, vx: float, color: str,
+                n_h: int = 9, dur: float = 3.6, spread: float = 2800, n_v: int = 36) -> str:
+    """Synthwave floor. Verticals converge on (vx, horizon); horizontals slide
+    toward the viewer with an ease-in curve, which is what makes it read as
+    perspective rather than lines scrolling down a flat plane."""
+    parts = []
+    for i in range(n_v + 1):
+        bx = vx - spread / 2 + i * spread / n_v
+        parts.append(f'<line x1="{vx}" y1="{horizon}" x2="{bx:.1f}" y2="{bottom}"/>')
+    spline = 'calcMode="spline" keyTimes="0;1" keySplines="0.55 0 1 1"'
+    for i in range(n_h):
+        beg = -dur * i / n_h
+        common = f'dur="{dur}s" begin="{beg:.2f}s" repeatCount="indefinite"'
+        parts.append(
+            f'<line x1="0" x2="{w}" y1="{horizon}" y2="{horizon}">'
+            f'<animate attributeName="y1" values="{horizon};{bottom}" {common} {spline}/>'
+            f'<animate attributeName="y2" values="{horizon};{bottom}" {common} {spline}/>'
+            f'<animate attributeName="stroke-opacity" values="0;1" {common}/>'
+            "</line>"
+        )
+    return f'<g stroke="{color}" stroke-width="1.1" fill="none">{"".join(parts)}</g>'
+
+
+def _corners(w: float, h: float, inset: float = 10, size: float = 18,
+             color: str = ACCENT, opacity: float = 0.8) -> str:
+    """HUD corner brackets."""
+    i, s = inset, size
+    paths = (
+        f"M{i} {i + s}V{i}H{i + s}",
+        f"M{w - i - s} {i}H{w - i}V{i + s}",
+        f"M{i} {h - i - s}V{h - i}H{i + s}",
+        f"M{w - i - s} {h - i}H{w - i}V{h - i - s}",
+    )
+    return "".join(
+        f'<path d="{d}" fill="none" stroke="{color}" stroke-width="1.6" stroke-opacity="{opacity}"/>'
+        for d in paths
+    )
+
+
+SCANLINES_DEFS = (
+    '<pattern id="scan" width="4" height="3" patternUnits="userSpaceOnUse">'
+    '<rect width="4" height="1" fill="#000" fill-opacity="0.28"/></pattern>'
+    '<linearGradient id="scanbar" x1="0" y1="0" x2="0" y2="1">'
+    '<stop offset="0" stop-color="#fff" stop-opacity="0"/>'
+    '<stop offset=".5" stop-color="#fff" stop-opacity="0.07"/>'
+    '<stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'
+)
+
+
+def _scanlines(w: float, h: float) -> str:
+    """CRT overlay: static scanlines plus one slow bright band rolling down."""
+    return (
+        f'<rect width="{w}" height="{h}" fill="url(#scan)"/>'
+        f'<rect x="0" y="-80" width="{w}" height="80" fill="url(#scanbar)">'
+        f'<animate attributeName="y" values="-80;{h}" dur="6.5s" repeatCount="indefinite"/></rect>'
+    )
+
+
+def hud_frame(w: float, h: float, title: str, sub: str | None = None, title_y: float = 34) -> str:
+    """Shared panel chrome for the data cards: grid texture, corner brackets,
+    a mono uppercase title and a cyan-to-pink rule."""
+    sub_svg = rule = ""
+    if sub is not None:
+        sub_svg = (
+            f'<text x="24" y="{title_y + 18}" font-family="{MONO}" font-size="10.5" '
+            f'fill="{MUTED}">{esc(sub)}</text>'
+        )
+        rule = f'<rect x="24" y="{title_y + 25}" width="{w - 48}" height="1.2" fill="url(#hudline)"/>'
+    return f"""
+  <defs>
+    <pattern id="hudgrid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#ffffff" stroke-opacity="0.04"/></pattern>
+    <linearGradient id="hudline" x1="0" x2="1"><stop offset="0" stop-color="{ACCENT}"/><stop offset=".6" stop-color="{ACCENT2}" stop-opacity=".6"/><stop offset="1" stop-color="{ACCENT2}" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="10" fill="{BG}" stroke="{BORDER}"/>
+  <rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="10" fill="url(#hudgrid)"/>
+  {_corners(w, h, inset=6, size=13)}
+  <text x="24" y="{title_y}" font-family="{MONO}" font-size="13.5" font-weight="700" letter-spacing="1.4" fill="{ACCENT}">&#9613; {esc(title)}</text>
+  {sub_svg}
+  {rule}"""
+
+
 # --------------------------------------------------------------------------
 # cards
 # --------------------------------------------------------------------------
 
 def render_header(data: dict) -> str:
-    """Banner. Replaces capsule-render."""
-    w, h = 1000, 200
+    """Synthwave banner: retro sun, wireframe mountains, a perspective grid
+    floor rushing toward the viewer, a glitching name, and HUD chrome."""
+    w, h = 1000, 290
+    hz = 198                                  # horizon
+    sx, sr = 812, 116                         # sun centre x / radius (centre sits on horizon)
+
+    # Sun bands: thicker toward the horizon, the classic outrun look.
+    bands = "".join(
+        f'<rect x="{sx - sr}" y="{y}" width="{2 * sr}" height="{bh}" fill="#000"/>'
+        for y, bh in ((134, 2.5), (150, 3.5), (164, 4.5), (176, 5.5), (187, 7))
+    )
+    mountains = (
+        "560,198 610,176 648,186 702,152 748,180 800,138 846,170 "
+        "898,148 944,174 1000,160 1000,198"
+    )
+    name = "SHIVA GANESH TALIKOTA"
+    chips = [
+        ("ROC SPECIALIST @ AMAZON", "#fbbf24", False),
+        ("2,000+ USERS · 99.9% UPTIME", ACCENT, False),
+        ("OPEN TO ROLES + FREELANCE", "#4ade80", True),
+    ]
+    chip_svg, cx = [], 56
+    for label, color, live in chips:
+        cw = len(label) * 7.35 + (40 if live else 26)
+        dot = ""
+        tx = cx + 13
+        if live:
+            dot = (
+                f'<circle cx="{cx + 15}" cy="236" r="4" fill="{color}">'
+                f'<animate attributeName="opacity" values="1;.25;1" dur="1.6s" repeatCount="indefinite"/></circle>'
+            )
+            tx = cx + 27
+        chip_svg.append(
+            f'<rect x="{cx}" y="223" width="{cw:.0f}" height="26" rx="4" fill="#05070f" fill-opacity=".86" '
+            f'stroke="{color}" stroke-opacity=".85"/>{dot}'
+            f'<text x="{tx}" y="240.5" font-family="{MONO}" font-size="12" font-weight="700" '
+            f'letter-spacing=".6" fill="{color}">{esc(label)}</text>'
+        )
+        cx += cw + 12
+
     return f"""
-<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Shiva Ganesh Talikota, Founder &amp; Product Engineer">
+<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Shiva Ganesh Talikota, Founder &amp; Product Engineer at matriXO">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0b1020"/>
-      <stop offset="45%" stop-color="#312e81"/>
-      <stop offset="100%" stop-color="#6d28d9"/>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#03040b"/>
+      <stop offset=".55" stop-color="#0c0726"/>
+      <stop offset="1" stop-color="#2a0b4a"/>
     </linearGradient>
-    <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.10"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#14062b"/>
+      <stop offset="1" stop-color="#03040b"/>
     </linearGradient>
-    <linearGradient id="rule" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#a78bfa"/>
-      <stop offset="100%" stop-color="#a78bfa" stop-opacity="0"/>
+    <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fde047"/>
+      <stop offset=".45" stop-color="#fb7185"/>
+      <stop offset="1" stop-color="#c026d3"/>
     </linearGradient>
+    <mask id="sunmask">
+      <circle cx="{sx}" cy="{hz}" r="{sr}" fill="#fff"/>
+      {bands}
+      <rect x="0" y="{hz}" width="{w}" height="{h}" fill="#000"/>
+    </mask>
+    <linearGradient id="floorfade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".35" stop-color="#fff" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="1"/>
+    </linearGradient>
+    <mask id="floormask"><rect x="0" y="{hz}" width="{w}" height="{h - hz}" fill="url(#floorfade)"/></mask>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="1.6"/></filter>
+    <linearGradient id="rim" x1="0" x2="1"><stop offset="0" stop-color="{ACCENT}"/><stop offset=".5" stop-color="{ACCENT2}"/><stop offset="1" stop-color="{DEEP}"/></linearGradient>
+    {SCANLINES_DEFS}
   </defs>
   <style>
-    .sheen {{ animation: sweep 7s ease-in-out infinite; }}
-    @keyframes sweep {{ 0% {{ transform: translateX(-45%); }} 100% {{ transform: translateX(115%); }} }}
-    .fade {{ opacity: 0; animation: fade .9s ease-out forwards; }}
-    .d1 {{ animation-delay: .15s; }} .d2 {{ animation-delay: .4s; }} .d3 {{ animation-delay: .65s; }}
-    @keyframes fade {{ to {{ opacity: 1; }} }}
-    .dot {{ animation: pulse 2.4s ease-in-out infinite; }}
-    @keyframes pulse {{ 0%,100% {{ opacity: .35; }} 50% {{ opacity: 1; }} }}
+    .g1 {{ animation: g1 4.8s steps(1) infinite; }}
+    .g2 {{ animation: g2 4.8s steps(1) infinite; }}
+    @keyframes g1 {{ 0%,86%,100% {{ transform: translate(-1.6px,0); }} 87% {{ transform: translate(-6px,2px); }} 89% {{ transform: translate(4px,-1px); }} 91% {{ transform: translate(-3px,0); }} 93% {{ transform: translate(-1.6px,0); }} }}
+    @keyframes g2 {{ 0%,86%,100% {{ transform: translate(1.6px,0); }} 87% {{ transform: translate(6px,-2px); }} 89% {{ transform: translate(-4px,1px); }} 91% {{ transform: translate(3px,0); }} 93% {{ transform: translate(1.6px,0); }} }}
+    .blink {{ animation: blink 1.05s steps(1) infinite; }}
+    @keyframes blink {{ 50% {{ opacity: 0; }} }}
+    .rise {{ opacity: 0; animation: rise .9s ease-out forwards; }}
+    .d1 {{ animation-delay: .1s; }} .d2 {{ animation-delay: .35s; }} .d3 {{ animation-delay: .6s; }} .d4 {{ animation-delay: .85s; }}
+    @keyframes rise {{ from {{ opacity: 0; transform: translateY(6px); }} to {{ opacity: 1; transform: translateY(0); }} }}
   </style>
 
-  <rect width="{w}" height="{h}" fill="url(#bg)"/>
-  <g opacity="0.35">
-    <path d="M0 150 Q 250 110 500 148 T 1000 132 V200 H0 Z" fill="#0b1020" opacity="0.55"/>
-    <path d="M0 168 Q 250 138 500 170 T 1000 156 V200 H0 Z" fill="#0b1020" opacity="0.8"/>
-  </g>
-  <rect class="sheen" width="320" height="{h}" fill="url(#sheen)"/>
+  <rect width="{w}" height="{hz}" fill="url(#sky)"/>
+  <g>{_stars(70, w, hz - 30, seed=7)}</g>
 
-  <text class="fade d1" x="60" y="82" font-family="{FONT}" font-size="42" font-weight="700" fill="#ffffff">Shiva Ganesh Talikota</text>
-  <rect class="fade d2" x="60" y="98" width="230" height="2" fill="url(#rule)"/>
-  <text class="fade d2" x="60" y="128" font-family="{FONT}" font-size="18" font-weight="600" fill="#c7d2fe">Founder &amp; Product Engineer &#183; matriXO</text>
-  <text class="fade d3" x="60" y="154" font-family="{MONO}" font-size="13.5" fill="#a5b4fc">agentic AI &#183; multi-agent systems &#183; full-stack product</text>
+  <circle cx="{sx}" cy="{hz - 20}" r="{sr}" fill="#f472b6" opacity=".38" filter="url(#glow)">
+    <animate attributeName="opacity" values=".28;.5;.28" dur="5s" repeatCount="indefinite"/>
+  </circle>
+  <rect x="{sx - sr}" y="{hz - sr}" width="{2 * sr}" height="{sr}" fill="url(#sun)" mask="url(#sunmask)"/>
+  <polygon points="{mountains}" fill="#07051a" stroke="{ACCENT}" stroke-opacity=".55" stroke-width="1.2" stroke-linejoin="round"/>
 
-  <g class="fade d3" transform="translate(780,60)">
-    <circle class="dot" cx="0" cy="0" r="4" fill="#4ade80"/>
-    <text x="14" y="4.5" font-family="{MONO}" font-size="12.5" fill="#bbf7d0">open to roles + freelance</text>
+  <rect x="0" y="{hz}" width="{w}" height="{h - hz}" fill="url(#ground)"/>
+  <g mask="url(#floormask)">{_grid_floor(w, hz, h, sx, "#d946ef")}</g>
+  <rect x="0" y="{hz - 1}" width="{w}" height="2" fill="url(#rim)"/>
+  <rect x="0" y="{hz - 3}" width="{w}" height="6" fill="url(#rim)" opacity=".5" filter="url(#soft)"/>
+
+  <text class="rise d1" x="56" y="52" font-family="{MONO}" font-size="12" letter-spacing="1.2" fill="{ACCENT}">// sys.boot &#183; hyd-in &#183; 17.385&#176;N 78.487&#176;E &#183; v{datetime.now(timezone.utc):%Y.%m}</text>
+
+  <g class="rise d2" font-family="{FONT}" font-size="46" font-weight="800" letter-spacing="1">
+    <text class="g1" x="56" y="108" fill="{ACCENT}" fill-opacity=".85">{name}</text>
+    <text class="g2" x="56" y="108" fill="{ACCENT2}" fill-opacity=".85">{name}</text>
+    <text x="56" y="108" fill="#ffffff">{name}</text>
   </g>
+  <text class="rise d3" x="57" y="140" font-family="{FONT}" font-size="17" font-weight="700" letter-spacing="2.6" fill="#d8b4fe">FOUNDER &amp; PRODUCT ENGINEER &#183; matriXO</text>
+  <g class="rise d4">
+    <text x="57" y="170" font-family="{MONO}" font-size="13.5" fill="#67e8f9">&gt; agentic AI &#183; multi-agent systems &#183; full-stack product</text>
+    <rect class="blink" x="468" y="158" width="8" height="15" fill="#67e8f9"/>
+  </g>
+
+  {''.join(chip_svg)}
+
+  <g font-family="{MONO}" font-size="11" letter-spacing="1">
+    <circle cx="902" cy="32" r="4" fill="#f43f5e"><animate attributeName="opacity" values="1;.2;1" dur="1.2s" repeatCount="indefinite"/></circle>
+    <text x="912" y="36" fill="#fda4af">LIVE</text>
+    <text x="944" y="36" fill="{MUTED}">2026</text>
+  </g>
+
+  {_scanlines(w, h)}
+  {_corners(w, h)}
 </svg>
 """
 
 
 def render_typing(data: dict) -> str:
-    """Typed-text animation. Replaces readme-typing-svg."""
-    lines = [
-        "$ whoami  ->  founder & product engineer",
-        "matriXO: 0 -> 2,000+ users @ 99.9% uptime",
-        "the model proposes. it never executes.",
-        "7 agents x 310 docs x 15+ languages",
-        "TypeScript · Python · Next.js · FastAPI",
-        "open to full-time roles + freelance work",
+    """A terminal window that types a boot command, then prints a boot log of
+    the systems I run. Replaces readme-typing-svg."""
+    w = 1000
+    lh, top = 27, 82
+    cw = 8.43                          # advance of the 14px mono face, approx
+    cmd = "./boot --profile --verbose"
+    green, blue, amber = "#4ade80", "#60a5fa", "#fbbf24"
+    rows = [
+        ("[ OK ]", green, "mount /dev/brain", "agentic AI · multi-agent systems · RAG", ACCENT),
+        ("[ OK ]", green, "matriXO.service", "active · 2,000+ users · 99.9% uptime", ACCENT),
+        ("[ OK ]", green, "afterself.service", "AI twin · per-twin AES-256-GCM keys", ACCENT),
+        ("[ OK ]", green, "automapp.policy", "assert model.proposes() and not model.executes()", "#fde68a"),
+        ("[ OK ]", green, "pAIr.agents[7]", "310 docs · FAISS · 15+ languages · SAP runner-up", ACCENT),
+        ("[INFO]", blue, "amazon.roc_specialist", "running since Oct 2026", amber),
+        ("[LIVE]", ACCENT2, "freelance.socket", "listening · shivaganesht@icloud.com", ACCENT2),
     ]
-    w, h = 760, 46
-    per = 3.6                      # seconds each line is on screen
-    total = per * len(lines)
-    char_w = 11.1                  # approx advance for the mono size below
+    h = top + len(rows) * lh + lh + 34
 
-    css, body = [], []
-    for i, line in enumerate(lines):
-        width = len(line) * char_w
-        start = (per * i) / total * 100
-        typed = start + (1.5 / total * 100)     # finished typing
-        held = start + (3.0 / total * 100)      # starts clearing
-        end = start + (per / total * 100)
+    total = 15.0
+    pct = lambda t: t / total * 100                       # noqa: E731
+    t0, t1 = 0.7, 2.3                                     # command typing window
+    starts = [2.7 + i * 0.55 for i in range(len(rows))]
+    t_final = starts[-1] + 0.45
+    prompt = "shiva@matrixo:~$ "
+    cmd_x = 28 + len(prompt) * cw
+    cmd_w = len(cmd) * cw
 
-        # The caret and the reveal share identical keyframe stops and timing
-        # function, so the caret tracks the last typed character instead of
-        # parking at the end of the line.
-        steps = f"steps({len(line)},end)"
-        css.append(
-            f"""
-    #clip{i} rect {{ animation: type{i} {total}s {steps} infinite; }}
-    @keyframes type{i} {{
-      0%, {start:.3f}% {{ width: 0; }}
-      {typed:.3f}%, {held:.3f}% {{ width: {width:.1f}px; }}
-      {end:.3f}%, 100% {{ width: 0; }}
-    }}
-    #cur{i} {{ opacity: 0; animation: cur{i} {total}s {steps} infinite; }}
-    @keyframes cur{i} {{
-      0%, {start:.3f}% {{ opacity: 0; transform: translateX(0); }}
-      {start + 0.001:.3f}% {{ opacity: 1; transform: translateX(0); }}
-      {typed:.3f}%, {held:.3f}% {{ opacity: 1; transform: translateX({width:.1f}px); }}
-      {end - 0.001:.3f}% {{ opacity: 1; transform: translateX(0); }}
-      {end:.3f}%, 100% {{ opacity: 0; transform: translateX(0); }}
-    }}"""
-        )
+    css = [
+        f".scene {{ animation: scene {total}s linear infinite; }}",
+        f"@keyframes scene {{ 0%, 90% {{ opacity: 1; }} 94%, 100% {{ opacity: 0; }} }}",
+        f"#cmdclip rect {{ animation: typecmd {total}s steps({len(cmd)},end) infinite; }}",
+        f"@keyframes typecmd {{ 0%, {pct(t0):.2f}% {{ width: 0; }} {pct(t1):.2f}%, 100% {{ width: {cmd_w:.1f}px; }} }}",
+        f".cur1 {{ animation: cur1move {total}s steps({len(cmd)},end) infinite, cur1hide {total}s linear infinite; }}",
+        f"@keyframes cur1move {{ 0%, {pct(t0):.2f}% {{ transform: translateX(0); }} {pct(t1):.2f}%, 100% {{ transform: translateX({cmd_w:.1f}px); }} }}",
+        f"@keyframes cur1hide {{ 0%, {pct(starts[0]):.2f}% {{ opacity: 1; }} {pct(starts[0]) + 0.01:.2f}%, 100% {{ opacity: 0; }} }}",
+        ".blink { animation: blink 1s steps(1) infinite; }",
+        "@keyframes blink { 50% { opacity: 0; } }",
+    ]
+    body = []
+    for i, row in enumerate(rows):
+        tag, tag_c, name, detail, det_c = row
+        dots = "." * (24 - len(name))
+        y = top + (i + 1) * lh
+        css.append(f".l{i} {{ opacity: 0; animation: l{i} {total}s linear infinite; }}")
+        css.append(f"@keyframes l{i} {{ 0%, {pct(starts[i]):.2f}% {{ opacity: 0; }} {pct(starts[i]) + 0.01:.2f}%, 100% {{ opacity: 1; }} }}")
         body.append(
-            f"""
-  <clipPath id="clip{i}"><rect x="0" y="0" width="0" height="{h}"/></clipPath>
-  <g clip-path="url(#clip{i})">
-    <text x="0" y="30" font-family="{MONO}" font-size="17" font-weight="600" fill="{ACCENT}">{esc(line)}</text>
-  </g>
-  <rect id="cur{i}" x="0" y="12" width="2" height="22" fill="{ACCENT2}"/>"""
+            f'<text class="l{i}" x="28" y="{y}" xml:space="preserve" font-family="{MONO}" font-size="14">'
+            f'<tspan fill="{tag_c}" font-weight="700">{esc(tag)}</tspan>'
+            f'<tspan fill="{TEXT}"> {esc(name)} </tspan>'
+            f'<tspan fill="#334155">{dots}</tspan>'
+            f'<tspan fill="{det_c}"> {esc(detail)}</tspan></text>'
+        )
+
+    y_final = top + (len(rows) + 1) * lh
+    css.append(f".lf {{ opacity: 0; animation: lf {total}s linear infinite; }}")
+    css.append(f"@keyframes lf {{ 0%, {pct(t_final):.2f}% {{ opacity: 0; }} {pct(t_final) + 0.01:.2f}%, 100% {{ opacity: 1; }} }}")
+
+    def prompt_svg() -> str:
+        return (
+            f'<tspan fill="#4ade80" font-weight="700">shiva@matrixo</tspan>'
+            f'<tspan fill="{MUTED}">:</tspan><tspan fill="{ACCENT}">~</tspan>'
+            f'<tspan fill="{MUTED}">$ </tspan>'
         )
 
     return f"""
-<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{esc(' / '.join(lines))}">
-  <style>{''.join(css)}
+<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Terminal boot log: matriXO, afterself, automapp, pAIr, Amazon ROC Specialist, open to freelance">
+  <defs>
+    <clipPath id="win"><rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="12"/></clipPath>
+    <clipPath id="cmdclip"><rect x="{cmd_x:.1f}" y="{top - 18}" width="0" height="26"/></clipPath>
+    <linearGradient id="bar" x1="0" x2="1"><stop offset="0" stop-color="#0f172a"/><stop offset="1" stop-color="#111827"/></linearGradient>
+    <linearGradient id="edge" x1="0" x2="1"><stop offset="0" stop-color="{ACCENT}"/><stop offset=".5" stop-color="{ACCENT2}"/><stop offset="1" stop-color="{DEEP}"/></linearGradient>
+    {SCANLINES_DEFS}
+  </defs>
+  <style>
+    {chr(10).join('    ' + c for c in css)}
   </style>
-  {''.join(body)}
+  <rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="12" fill="#060a14" stroke="url(#edge)" stroke-width="1.5"/>
+  <path d="M1 13 a12 12 0 0 1 12 -12 H{w - 13} a12 12 0 0 1 12 12 V38 H1 Z" fill="url(#bar)"/>
+  <line x1="1" y1="38" x2="{w - 1}" y2="38" stroke="#1e293b"/>
+  <circle cx="24" cy="20" r="6" fill="#ff5f57"/><circle cx="44" cy="20" r="6" fill="#febc2e"/><circle cx="64" cy="20" r="6" fill="#28c840"/>
+  <text x="{w / 2}" y="24" text-anchor="middle" font-family="{MONO}" font-size="12" fill="{MUTED}">shiva@matrixo: ~/profile &#8212; zsh &#8212; 120&#215;32</text>
+
+  <g class="scene">
+    <text x="28" y="{top}" xml:space="preserve" font-family="{MONO}" font-size="14">{prompt_svg()}</text>
+    <g clip-path="url(#cmdclip)"><text x="{cmd_x:.1f}" y="{top}" font-family="{MONO}" font-size="14" fill="{TEXT}">{esc(cmd)}</text></g>
+    <g class="cur1"><rect x="{cmd_x:.1f}" y="{top - 13}" width="8" height="17" fill="{ACCENT}"/></g>
+    {''.join(body)}
+    <g class="lf">
+      <text x="28" y="{y_final}" xml:space="preserve" font-family="{MONO}" font-size="14">{prompt_svg()}</text>
+      <rect class="blink" x="{cmd_x:.1f}" y="{y_final - 13}" width="8" height="17" fill="{ACCENT}"/>
+    </g>
+  </g>
+  <g clip-path="url(#win)">{_scanlines(w, h)}</g>
 </svg>
 """
 
@@ -324,16 +536,14 @@ def render_stats(data: dict) -> str:
         f"    .r{i} {{ animation-delay: {0.12 * i + 0.15:.2f}s; }}\n" for i in range(len(metrics))
     )
 
+    frame = hud_frame(w, h, "GITHUB.ACTIVITY", f"@{USER} · refreshed {data['generated']}")
     return f"""
 <svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="GitHub activity summary">
   <style>
     .row {{ opacity: 0; animation: slide .6s ease-out forwards; }}
 {delays}    @keyframes slide {{ from {{ opacity: 0; transform: translateX(-8px); }} to {{ opacity: 1; transform: translateX(0); }} }}
   </style>
-  <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="10" fill="{BG}" stroke="{BORDER}"/>
-  <text x="24" y="34" font-family="{FONT}" font-size="15.5" font-weight="700" fill="{ACCENT}">GitHub Activity</text>
-  <text x="24" y="52" font-family="{MONO}" font-size="10.5" fill="#6b7280">@{USER} &#183; refreshed {esc(data['generated'])}</text>
-  <line x1="24" y1="60" x2="{w - 24}" y2="60" stroke="{BORDER}"/>
+{frame}
 {''.join(rows)}
 </svg>
 """
@@ -377,16 +587,15 @@ def render_languages(data: dict) -> str:
         f"    .s{i} {{ animation-delay: {0.09 * i + 0.15:.2f}s; }}\n" for i in range(len(langs))
     )
 
+    frame = hud_frame(w, h, "LANGUAGES", "by bytes written across public repos")
     return f"""
 <svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Language distribution across public repositories">
   <style>
     .seg {{ opacity: 0; animation: pop .55s ease-out forwards; }}
 {delays}    @keyframes pop {{ from {{ opacity: 0; transform: translateY(5px); }} to {{ opacity: 1; transform: translateY(0); }} }}
   </style>
-  <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="10" fill="{BG}" stroke="{BORDER}"/>
-  <text x="24" y="34" font-family="{FONT}" font-size="15.5" font-weight="700" fill="{ACCENT}">Languages</text>
-  <text x="24" y="52" font-family="{MONO}" font-size="10.5" fill="#6b7280">by bytes written across public repos</text>
-  <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="12" rx="2" fill="#161b22"/>
+{frame}
+  <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="12" rx="2" fill="#111a30"/>
 {chr(10).join(segs)}
 {''.join(legend)}
 </svg>
@@ -405,9 +614,10 @@ def render_activity(data: dict) -> str:
     w = grid_x + cols * pitch + 20
     h = grid_y + rows * pitch + 40      # leave room for the legend below
 
-    shades = ["#161b22", "#38246b", "#5b2fb0", "#7c3aed", "#a78bfa"]
+    shades = ["#0f1629", "#0e4a5c", "#0891b2", "#22d3ee", "#f472b6"]   # dark -> cyan -> hot pink
 
     squares, month_labels, seen = [], [], set()
+    last_label_x = -999.0
     for date, level, row, col in days:
         x = grid_x + col * pitch
         y = grid_y + row * pitch
@@ -421,6 +631,11 @@ def render_activity(data: dict) -> str:
         key = (dt.year, dt.month)
         if row == 0 and key not in seen:
             seen.add(key)
+            # A partial first month gets a label one column before the next
+            # month's, and the two collide ("NovDec"). Drop the cramped one.
+            if x - last_label_x < 3 * pitch:
+                month_labels.pop()
+            last_label_x = x
             month_labels.append(
                 f'<text x="{x}" y="50" font-family="{FONT}" font-size="10" fill="{MUTED}">{dt.strftime("%b")}</text>'
             )
@@ -437,14 +652,14 @@ def render_activity(data: dict) -> str:
         for i, s in enumerate(shades)
     )
 
+    frame = hud_frame(w, h, f"{data['contributions']:,} CONTRIBUTIONS · LAST 12 MONTHS", title_y=30)
     return f"""
 <svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{data['contributions']} contributions in the last year">
   <style>
     .c {{ opacity: 0; animation: in .5s ease-out forwards; }}
     @keyframes in {{ from {{ opacity: 0; transform: scale(.4); transform-origin: center; }} to {{ opacity: 1; transform: scale(1); }} }}
   </style>
-  <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="10" fill="{BG}" stroke="{BORDER}"/>
-  <text x="24" y="30" font-family="{FONT}" font-size="15.5" font-weight="700" fill="{ACCENT}">{data['contributions']:,} contributions in the last year</text>
+{frame}
   {''.join(month_labels)}
   {day_labels}
   {''.join(squares)}
@@ -456,20 +671,264 @@ def render_activity(data: dict) -> str:
 
 
 def render_footer(data: dict) -> str:
-    w, h = 1000, 110
+    """Closing scene: the terminal session ends, the grid keeps running."""
+    w, h = 1000, 210
+    hz = 128
     return f"""
-<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Building from Hyderabad, India">
+<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Open to full-time roles and freelance work. Building from Hyderabad, India.">
   <defs>
-    <linearGradient id="fg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#6d28d9"/>
-      <stop offset="55%" stop-color="#312e81"/>
-      <stop offset="100%" stop-color="#0b1020"/>
+    <linearGradient id="fsky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#03040b"/><stop offset="1" stop-color="#1e0838"/>
     </linearGradient>
+    <linearGradient id="fground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#14062b"/><stop offset="1" stop-color="#03040b"/>
+    </linearGradient>
+    <linearGradient id="ffade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".4" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+    <mask id="fmask"><rect x="0" y="{hz}" width="{w}" height="{h - hz}" fill="url(#ffade)"/></mask>
+    <linearGradient id="frim" x1="0" x2="1"><stop offset="0" stop-color="{DEEP}" stop-opacity="0"/><stop offset=".25" stop-color="{ACCENT}"/><stop offset=".75" stop-color="{ACCENT2}"/><stop offset="1" stop-color="{DEEP}" stop-opacity="0"/></linearGradient>
+    {SCANLINES_DEFS}
   </defs>
-  <rect width="{w}" height="{h}" fill="url(#fg)"/>
-  <path d="M0 30 Q 250 62 500 30 T 1000 34 V0 H0 Z" fill="{BG}" opacity="0.65"/>
-  <path d="M0 14 Q 250 46 500 12 T 1000 18 V0 H0 Z" fill="{BG}"/>
-  <text x="{w // 2}" y="82" text-anchor="middle" font-family="{MONO}" font-size="13" fill="#c7d2fe">Building from Hyderabad, India &#183; open to full-time roles &amp; freelance work</text>
+  <style>
+    .blink {{ animation: blink 1.05s steps(1) infinite; }}
+    @keyframes blink {{ 50% {{ opacity: 0; }} }}
+  </style>
+  <rect width="{w}" height="{hz}" fill="url(#fsky)"/>
+  <g>{_stars(40, w, hz - 10, seed=11)}</g>
+  <rect x="0" y="{hz}" width="{w}" height="{h - hz}" fill="url(#fground)"/>
+  <g mask="url(#fmask)">{_grid_floor(w, hz, h, w / 2, ACCENT, n_h=7, dur=3.2, spread=2400, n_v=30)}</g>
+  <rect x="0" y="{hz - 1}" width="{w}" height="2" fill="url(#frim)"/>
+
+  <text x="{w / 2}" y="38" text-anchor="middle" font-family="{MONO}" font-size="12.5" fill="{MUTED}">shiva@matrixo:~$ <tspan fill="{TEXT}">exit</tspan>  <tspan fill="#334155">&#8212;</tspan>  <tspan fill="#4ade80">session kept alive</tspan></text>
+  <text x="{w / 2}" y="74" text-anchor="middle" font-family="{FONT}" font-size="25" font-weight="800" letter-spacing=".6" fill="#ffffff">Let&#8217;s build something that actually ships.</text>
+  <text x="{w / 2}" y="102" text-anchor="middle" font-family="{MONO}" font-size="12.5" letter-spacing=".5" fill="#67e8f9">open to full-time roles + freelance &#183; shivaganesht@icloud.com &#183; hyderabad, in</text>
+  <rect class="blink" x="{w / 2 + 300}" y="91" width="7" height="13" fill="#67e8f9"/>
+  {_scanlines(w, h)}
+</svg>
+"""
+
+
+def _ellipse_path(cx: float, cy: float, rx: float, ry: float, rot: float, reverse: bool = False) -> str:
+    """A closed, rotated ellipse as two arcs, usable as an animateMotion path."""
+    t = math.radians(rot)
+    dx, dy = rx * math.cos(t), rx * math.sin(t)
+    x1, y1, x2, y2 = cx - dx, cy - dy, cx + dx, cy + dy
+    sweep = 0 if reverse else 1
+    return (
+        f"M{x1:.1f} {y1:.1f} A{rx} {ry} {rot} 1 {sweep} {x2:.1f} {y2:.1f} "
+        f"A{rx} {ry} {rot} 1 {sweep} {x1:.1f} {y1:.1f} Z"
+    )
+
+
+def render_orbit(data: dict) -> str:
+    """The stack as an atom: three tilted orbits around a pulsing core.
+    Labels ride the orbits with animateMotion, so they translate without
+    rotating and stay readable the whole way round."""
+    w, h = 1000, 430
+    cx, cy = 500, 215
+    rings = [
+        # rx, ry, tilt, seconds per lap, reverse, colour, labels
+        (195, 64, -14, 22, False, ACCENT,
+         ["Agentic AI", "Multi-agent", "RAG", "FAISS", "Gemini", "Claude"]),
+        (322, 112, 9, 34, True, ACCENT2,
+         ["Next.js", "React", "TypeScript", "FastAPI", "Node.js", "Firebase", "Postgres", "Zod"]),
+        (452, 168, -4, 48, False, "#c084fc",
+         ["Python", "Java", "Swift", "Kotlin", "Solidity", "SQL", "GCP", "Azure", "AWS", "Vercel"]),
+    ]
+
+    orbits, riders = [], []
+    for rx, ry, rot, dur, rev, color, labels in rings:
+        path = _ellipse_path(cx, cy, rx, ry, rot, rev)
+        orbits.append(
+            f'<path d="{path}" fill="none" stroke="{color}" stroke-opacity=".28" stroke-width="1.2" stroke-dasharray="3 7">'
+            f'<animate attributeName="stroke-dashoffset" values="0;-100" dur="{dur / 3:.0f}s" repeatCount="indefinite"/></path>'
+        )
+        for k, label in enumerate(labels):
+            pw = len(label) * 7.6 + 22
+            begin = -dur * k / len(labels)
+            riders.append(
+                f'<g><animateMotion dur="{dur}s" begin="{begin:.2f}s" repeatCount="indefinite" path="{path}"/>'
+                f'<rect x="{-pw / 2:.1f}" y="-12" width="{pw:.1f}" height="24" rx="12" fill="#070a16" stroke="{color}" stroke-opacity=".9"/>'
+                f'<circle cx="{-pw / 2 + 11:.1f}" cy="0" r="2.6" fill="{color}"/>'
+                f'<text x="{4:.1f}" y="4.3" text-anchor="middle" font-family="{MONO}" font-size="12" font-weight="600" fill="{TEXT}">{esc(label)}</text></g>'
+            )
+
+    return f"""
+<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Tech stack orbiting a core: AI, web, and languages and cloud">
+  <defs>
+    <radialGradient id="core" cx=".5" cy=".42" r=".6">
+      <stop offset="0" stop-color="#ffffff"/><stop offset=".25" stop-color="#a5f3fc"/><stop offset=".6" stop-color="{DEEP}"/><stop offset="1" stop-color="#1e0838"/>
+    </radialGradient>
+    <radialGradient id="halo" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="{DEEP}" stop-opacity=".55"/><stop offset="1" stop-color="{DEEP}" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="space" cx=".5" cy=".5" r=".75">
+      <stop offset="0" stop-color="#0d0826"/><stop offset="1" stop-color="#03040b"/>
+    </radialGradient>
+  </defs>
+  <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="14" fill="url(#space)" stroke="{BORDER}"/>
+  <g>{_stars(60, w, h, seed=3)}</g>
+  {_corners(w, h, inset=8, size=16)}
+  <text x="26" y="36" font-family="{MONO}" font-size="13" font-weight="700" letter-spacing="1.4" fill="{ACCENT}">&#9613; TECH.ORBIT</text>
+  <text x="26" y="54" font-family="{MONO}" font-size="10.5" fill="{MUTED}">everything here has shipped in something</text>
+
+  <circle cx="{cx}" cy="{cy}" r="120" fill="url(#halo)"/>
+  {''.join(orbits)}
+  <circle cx="{cx}" cy="{cy}" r="44" fill="none" stroke="{ACCENT}" stroke-width="1.5">
+    <animate attributeName="r" values="44;96" dur="3s" repeatCount="indefinite"/>
+    <animate attributeName="stroke-opacity" values=".7;0" dur="3s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="{cx}" cy="{cy}" r="44" fill="none" stroke="{ACCENT2}" stroke-width="1.2">
+    <animate attributeName="r" values="44;96" dur="3s" begin="1.5s" repeatCount="indefinite"/>
+    <animate attributeName="stroke-opacity" values=".6;0" dur="3s" begin="1.5s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="{cx}" cy="{cy}" r="42" fill="url(#core)"/>
+  <text x="{cx}" y="{cy + 2}" text-anchor="middle" font-family="{FONT}" font-size="15" font-weight="800" letter-spacing="2" fill="#0b0420">SHIVA</text>
+  <text x="{cx}" y="{cy + 16}" text-anchor="middle" font-family="{MONO}" font-size="8.5" fill="#1e0838">core.v2026</text>
+  {''.join(riders)}
+
+  <g font-family="{MONO}" font-size="11" fill="{MUTED}">
+    <circle cx="{w - 268}" cy="{h - 26}" r="4" fill="{ACCENT}"/><text x="{w - 258}" y="{h - 22}">ai</text>
+    <circle cx="{w - 224}" cy="{h - 26}" r="4" fill="{ACCENT2}"/><text x="{w - 214}" y="{h - 22}">web &amp; backend</text>
+    <circle cx="{w - 104}" cy="{h - 26}" r="4" fill="#c084fc"/><text x="{w - 94}" y="{h - 22}">lang &amp; cloud</text>
+  </g>
+</svg>
+"""
+
+
+def render_processes(data: dict) -> str:
+    """htop, but the processes are what I'm actually doing. The meters are
+    decorative motion -- there are deliberately no numbers on them."""
+    w = 1000
+    rows = [
+        ("001", "shiva", "matriXO.service", "RUNNING", "#4ade80", "recommendation quality"),
+        ("002", "shiva", "amazon.roc_specialist", "RUNNING", "#4ade80", "since Oct 2026"),
+        ("003", "shiva", "afterself", "SHIPPING", "#f472b6", "AI twin, live in production"),
+        ("004", "shiva", "automapp", "HARDENING", "#fbbf24", "connector layer + docs"),
+        ("005", "shiva", "devagentic.workshops", "RUNNING", "#4ade80", "agentic-AI series, DraperU India"),
+        ("006", "shiva", "topmate.mentor", "RUNNING", "#4ade80", "1:1s for students chasing a first role"),
+        ("007", "shiva", "webgl.learn", "LEARNING", "#c084fc", "shaders by hand, no library"),
+        ("008", "shiva", "agent-eval.research", "LEARNING", "#c084fc", "evaluating agent systems"),
+        ("009", "root", "freelance.socket", "LISTENING", ACCENT, "accepting projects on :443"),
+    ]
+    lh, top = 27, 112
+    h = top + len(rows) * lh + 58
+    rnd = random.Random(42)
+
+    states = Counter(r[3] for r in rows)
+    summary = " · ".join(f"{n} {s.lower()}" for s, n in states.most_common())
+
+    body = []
+    for i, (pid, user, proc, state, color, note) in enumerate(rows):
+        y = top + i * lh
+        base = y + 4
+        bars = []
+        for j in range(18):
+            hs = [rnd.uniform(3, 17) for _ in range(4)]
+            hs.append(hs[0])
+            dur = rnd.uniform(0.9, 2.3)
+            hv = ";".join(f"{v:.1f}" for v in hs)
+            yv = ";".join(f"{base - v:.1f}" for v in hs)
+            bx = 366 + j * 7
+            bars.append(
+                f'<rect x="{bx}" y="{base - hs[0]:.1f}" width="5" height="{hs[0]:.1f}" fill="{color}" fill-opacity="{0.45 + j / 40:.2f}">'
+                f'<animate attributeName="height" values="{hv}" dur="{dur:.2f}s" repeatCount="indefinite"/>'
+                f'<animate attributeName="y" values="{yv}" dur="{dur:.2f}s" repeatCount="indefinite"/></rect>'
+            )
+        stripe = (
+            f'<rect x="14" y="{y - 17}" width="{w - 28}" height="{lh}" fill="#ffffff" fill-opacity=".025"/>'
+            if i % 2 == 0 else ""
+        )
+        user_c = "#f87171" if user == "root" else "#93c5fd"
+        body.append(
+            f'{stripe}<g font-family="{MONO}" font-size="13">'
+            f'<text x="26" y="{y}" fill="{MUTED}">{pid}</text>'
+            f'<text x="72" y="{y}" fill="{user_c}">{user}</text>'
+            f'<text x="128" y="{y}" fill="{TEXT}" font-weight="600">{esc(proc)}</text>'
+            f'<text x="348" y="{y}" fill="#334155">[</text>'
+            f'<text x="492" y="{y}" fill="#334155">]</text>'
+            f'<text x="516" y="{y}" fill="{color}" font-weight="700">{state}</text>'
+            f'<text x="626" y="{y}" fill="{MUTED}">{esc(note)}</text></g>'
+            + "".join(bars)
+        )
+
+    keys = [("F1", "Hire"), ("F2", "Freelance"), ("F3", "Talk"), ("F4", "Topmate"), ("F5", "matriXO"), ("F10", "Quit (never)")]
+    kx, key_svg = 18, []
+    fy = h - 22
+    for k, label in keys:
+        kw = len(k) * 8.2 + 4
+        lw = len(label) * 8.2 + 12
+        key_svg.append(
+            f'<text x="{kx}" y="{fy}" font-family="{MONO}" font-size="13" font-weight="700" fill="{TEXT}">{k}</text>'
+            f'<rect x="{kx + kw:.1f}" y="{fy - 14}" width="{lw:.1f}" height="19" fill="{ACCENT}" fill-opacity=".9"/>'
+            f'<text x="{kx + kw + 6:.1f}" y="{fy}" font-family="{MONO}" font-size="13" font-weight="700" fill="#03040b">{label}</text>'
+        )
+        kx += kw + lw + 10
+
+    return f"""
+<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="What I am doing now, shown as htop: matriXO, Amazon ROC Specialist, afterself, automapp, DevAgentic, Topmate, learning WebGL and agent evaluation, open to freelance">
+  <defs>
+    <clipPath id="win"><rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="12"/></clipPath>
+    <linearGradient id="edge" x1="0" x2="1"><stop offset="0" stop-color="{ACCENT}"/><stop offset=".5" stop-color="{ACCENT2}"/><stop offset="1" stop-color="{DEEP}"/></linearGradient>
+    {SCANLINES_DEFS}
+  </defs>
+  <style>
+    .blink {{ animation: blink 1s steps(1) infinite; }}
+    @keyframes blink {{ 50% {{ opacity: 0; }} }}
+  </style>
+  <rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="12" fill="#060a14" stroke="url(#edge)" stroke-width="1.5"/>
+  <g font-family="{MONO}" font-size="13">
+    <text x="26" y="34" fill="{ACCENT}" font-weight="700">shiva-os</text>
+    <text x="104" y="34" fill="{MUTED}">htop &#8212; what's running right now</text>
+    <circle cx="{w - 120}" cy="30" r="4" fill="#4ade80"><animate attributeName="opacity" values="1;.25;1" dur="1.4s" repeatCount="indefinite"/></circle>
+    <text x="{w - 108}" y="34" fill="#86efac">uptime 2023&#8594;</text>
+    <text x="26" y="58" fill="{MUTED}">Tasks: <tspan fill="{TEXT}" font-weight="700">{len(rows)}</tspan>  <tspan fill="#334155">|</tspan>  {esc(summary)}  <tspan fill="#334155">|</tspan>  load: <tspan fill="{ACCENT2}">building</tspan>  <tspan fill="#334155">|</tspan>  host: hyderabad-in</text>
+  </g>
+  <rect x="14" y="70" width="{w - 28}" height="22" fill="{ACCENT}"/>
+  <g font-family="{MONO}" font-size="13" font-weight="700" fill="#03040b">
+    <text x="26" y="86">PID</text><text x="72" y="86">USER</text><text x="128" y="86">PROCESS</text>
+    <text x="348" y="86">ACTIVITY</text><text x="516" y="86">STATE</text><text x="626" y="86">NOTE</text>
+  </g>
+  {''.join(body)}
+  <line x1="14" y1="{h - 44}" x2="{w - 14}" y2="{h - 44}" stroke="#1e293b"/>
+  {''.join(key_svg)}
+  <rect class="blink" x="{kx + 4:.1f}" y="{fy - 13}" width="8" height="16" fill="{ACCENT}"/>
+  <g clip-path="url(#win)">{_scanlines(w, h)}</g>
+</svg>
+"""
+
+
+def render_divider(data: dict) -> str:
+    """Section break: a neon rail with a data packet running along it."""
+    w, h = 1000, 30
+    mid = h / 2
+    ticks = "".join(
+        f'<rect x="{x}" y="{mid - 3}" width="1" height="6" fill="{ACCENT}" fill-opacity=".25"/>'
+        for x in range(40, w - 39, 40)
+    )
+    return f"""
+<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="section divider">
+  <defs>
+    <linearGradient id="rail" x1="0" x2="1">
+      <stop offset="0" stop-color="{ACCENT}" stop-opacity="0"/><stop offset=".2" stop-color="{ACCENT}" stop-opacity=".7"/>
+      <stop offset=".8" stop-color="{ACCENT2}" stop-opacity=".7"/><stop offset="1" stop-color="{ACCENT2}" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="packet" x1="0" x2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".85" stop-color="#e0f2fe"/><stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+    <filter id="pg" x="-20%" y="-300%" width="140%" height="700%"><feGaussianBlur stdDeviation="2.2"/></filter>
+  </defs>
+  <rect x="0" y="{mid - 0.6}" width="{w}" height="1.2" fill="url(#rail)"/>
+  {ticks}
+  <g>
+    <rect x="-120" y="{mid - 1.5}" width="120" height="3" rx="1.5" fill="url(#packet)" filter="url(#pg)"/>
+    <rect x="-120" y="{mid - 1}" width="120" height="2" rx="1" fill="url(#packet)"/>
+    <animateTransform attributeName="transform" type="translate" values="0 0;{w + 120} 0" dur="3.4s" repeatCount="indefinite"/>
+  </g>
+  <rect x="{w / 2 - 5}" y="{mid - 5}" width="10" height="10" fill="#060a14" stroke="{ACCENT2}" stroke-width="1.4" transform="rotate(45 {w / 2} {mid})">
+    <animate attributeName="stroke" values="{ACCENT2};{ACCENT};{ACCENT2}" dur="3.4s" repeatCount="indefinite"/>
+  </rect>
 </svg>
 """
 
@@ -497,6 +956,9 @@ def main() -> int:
     write("languages.svg", render_languages(data))
     write("activity.svg", render_activity(data))
     write("footer.svg", render_footer(data))
+    write("orbit.svg", render_orbit(data))
+    write("processes.svg", render_processes(data))
+    write("divider.svg", render_divider(data))
     print("Done.")
     return 0
 
