@@ -199,7 +199,6 @@ A production site for a public figure, on its own domain. Real client work with 
 ### automapp — the model proposes, it never executes
 
 ```mermaid
-%%{init: {'theme':'base','themeVariables':{'background':'#05070f','primaryColor':'#0a0f1f','primaryTextColor':'#e6f1ff','primaryBorderColor':'#22d3ee','lineColor':'#f472b6','secondaryColor':'#0a0f1f','tertiaryColor':'#0a0f1f','clusterBkg':'#070a16','clusterBorder':'#a855f7','edgeLabelBackground':'#05070f','fontFamily':'ui-monospace, monospace'}}}%%
 flowchart LR
     U["💬 One sentence<br/>'save AI job emails<br/>to my tracker'"] --> P["LLM planner"]
 
@@ -218,6 +217,9 @@ flowchart LR
     style TRUST fill:#0f172a,stroke:#818cf8,color:#e2e8f0
     style X fill:#7f1d1d,stroke:#ef4444,color:#fff
     style M fill:#422006,stroke:#f59e0b,color:#fff
+
+    classDef default fill:#0a0f1f,stroke:#22d3ee,color:#e6f1ff
+    linkStyle default stroke:#f472b6,stroke-width:1.5px
 ```
 
 The planner can only emit a workflow the DSL already allows, and the step list is frozen before any email is opened — so an instruction hidden inside a message has nothing left to widen.
@@ -225,7 +227,6 @@ The planner can only emit a workflow the DSL already allows, and the step list i
 ### pAIr — seven agents, one orchestrator
 
 ```mermaid
-%%{init: {'theme':'base','themeVariables':{'background':'#05070f','primaryColor':'#0a0f1f','primaryTextColor':'#e6f1ff','primaryBorderColor':'#22d3ee','lineColor':'#f472b6','secondaryColor':'#0a0f1f','tertiaryColor':'#0a0f1f','clusterBkg':'#070a16','clusterBorder':'#a855f7','edgeLabelBackground':'#05070f','fontFamily':'ui-monospace, monospace'}}}%%
 flowchart TB
     Q["MSME query · any of 15+ languages"] --> O{{"orchestrator"}}
     O --> A1["1 · ingestion"] --> A2["2 · reasoning"] --> A3["3 · planning"] --> A4["4 · execution"]
@@ -239,6 +240,9 @@ flowchart TB
     style D fill:#312e81,stroke:#818cf8,color:#fff
     style A5 fill:#14532d,stroke:#22c55e,color:#fff
     style R fill:#14532d,stroke:#22c55e,color:#fff
+
+    classDef default fill:#0a0f1f,stroke:#22d3ee,color:#e6f1ff
+    linkStyle default stroke:#f472b6,stroke-width:1.5px
 ```
 
 Verification is its own stage on purpose: an eligibility answer that reaches a small-business owner has to survive a second pass against the retrieved source before it's explained to them.
