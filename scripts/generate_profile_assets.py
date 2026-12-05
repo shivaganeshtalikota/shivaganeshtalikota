@@ -185,7 +185,7 @@ def render_header(data: dict) -> str:
     """Banner. Replaces capsule-render."""
     w, h = 1000, 200
     return f"""
-<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Shiva Ganesh Talikota, Product Development Engineer">
+<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Shiva Ganesh Talikota, Founder &amp; Product Engineer">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#0b1020"/>
@@ -221,12 +221,12 @@ def render_header(data: dict) -> str:
 
   <text class="fade d1" x="60" y="82" font-family="{FONT}" font-size="42" font-weight="700" fill="#ffffff">Shiva Ganesh Talikota</text>
   <rect class="fade d2" x="60" y="98" width="230" height="2" fill="url(#rule)"/>
-  <text class="fade d2" x="60" y="128" font-family="{FONT}" font-size="18" font-weight="600" fill="#c7d2fe">Product Development Engineer</text>
-  <text class="fade d3" x="60" y="154" font-family="{MONO}" font-size="13.5" fill="#a5b4fc">Applied AI &#183; retrieval systems &#183; full-stack product</text>
+  <text class="fade d2" x="60" y="128" font-family="{FONT}" font-size="18" font-weight="600" fill="#c7d2fe">Founder &amp; Product Engineer &#183; matriXO</text>
+  <text class="fade d3" x="60" y="154" font-family="{MONO}" font-size="13.5" fill="#a5b4fc">agentic AI &#183; multi-agent systems &#183; full-stack product</text>
 
-  <g class="fade d3" transform="translate(830,60)">
+  <g class="fade d3" transform="translate(780,60)">
     <circle class="dot" cx="0" cy="0" r="4" fill="#4ade80"/>
-    <text x="14" y="4.5" font-family="{MONO}" font-size="12.5" fill="#bbf7d0">open to 2026 roles</text>
+    <text x="14" y="4.5" font-family="{MONO}" font-size="12.5" fill="#bbf7d0">open to roles + freelance</text>
   </g>
 </svg>
 """
@@ -235,10 +235,12 @@ def render_header(data: dict) -> str:
 def render_typing(data: dict) -> str:
     """Typed-text animation. Replaces readme-typing-svg."""
     lines = [
-        "Product Development Engineer @ matriXO",
-        "RAG pipelines, agentic workflows, shipped products",
-        "Python · TypeScript · Next.js · PyTorch",
-        "B.Tech CSE (AI & ML) '26 · Hyderabad, India",
+        "$ whoami  ->  founder & product engineer",
+        "matriXO: 0 -> 2,000+ users @ 99.9% uptime",
+        "the model proposes. it never executes.",
+        "7 agents x 310 docs x 15+ languages",
+        "TypeScript · Python · Next.js · FastAPI",
+        "open to full-time roles + freelance work",
     ]
     w, h = 760, 46
     per = 3.6                      # seconds each line is on screen
@@ -467,7 +469,7 @@ def render_footer(data: dict) -> str:
   <rect width="{w}" height="{h}" fill="url(#fg)"/>
   <path d="M0 30 Q 250 62 500 30 T 1000 34 V0 H0 Z" fill="{BG}" opacity="0.65"/>
   <path d="M0 14 Q 250 46 500 12 T 1000 18 V0 H0 Z" fill="{BG}"/>
-  <text x="{w // 2}" y="82" text-anchor="middle" font-family="{MONO}" font-size="13" fill="#c7d2fe">Building from Hyderabad, India &#183; open to 2026 roles</text>
+  <text x="{w // 2}" y="82" text-anchor="middle" font-family="{MONO}" font-size="13" fill="#c7d2fe">Building from Hyderabad, India &#183; open to full-time roles &amp; freelance work</text>
 </svg>
 """
 

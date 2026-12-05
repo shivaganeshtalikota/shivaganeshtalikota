@@ -7,269 +7,354 @@
   A daily Action refreshes the numbers. See assets/README.md.
 -->
 
-<img width="100%" src="assets/header.svg" alt="Shiva Ganesh Talikota — Product Development Engineer" />
+<img width="100%" src="assets/header.svg" alt="Shiva Ganesh Talikota — Founder & Product Engineer at matriXO" />
 
-<a href="https://shivaganesht.vercel.app">
-  <img src="assets/typing.svg" alt="Product Development Engineer @ matriXO — RAG pipelines, agentic workflows, shipped products" />
+<a href="https://shivaganeshtalikota.vercel.app">
+  <img src="assets/typing.svg" alt="Founder & product engineer — matriXO, afterself, automapp, pAIr — open to full-time roles and freelance work" />
 </a>
 
 <br/>
 
-[![Portfolio](https://img.shields.io/badge/Portfolio-shivaganesht.vercel.app-4338ca?style=for-the-badge&logo=vercel&logoColor=white)](https://shivaganesht.vercel.app)
+[![Portfolio](https://img.shields.io/badge/Portfolio-shivaganeshtalikota.vercel.app-4338ca?style=for-the-badge&logo=vercel&logoColor=white)](https://shivaganeshtalikota.vercel.app)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-shivaganesht-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/shivaganesht)
 [![Email](https://img.shields.io/badge/Email-shivaganesht@icloud.com-EA4335?style=for-the-badge&logo=maildotru&logoColor=white)](mailto:shivaganesht@icloud.com)
-[![matriXO](https://img.shields.io/badge/matriXO-matrixo.in-7c3aed?style=for-the-badge&logo=googlechrome&logoColor=white)](https://matrixo.in)
+[![Résumé](https://img.shields.io/badge/Résumé-PDF-0f172a?style=for-the-badge&logo=readdotcv&logoColor=white)](https://shivaganeshtalikota.vercel.app/Shiva-Ganesh-Talikota-Resume.pdf)
 
 </div>
 
 ---
 
-## About
+## `$ whoami`
 
-```python
-from dataclasses import dataclass
-
-@dataclass(frozen=True)
-class Engineer:
-    name:     str = "Shiva Ganesh Talikota"
-    role:     str = "Product Development Engineer @ matriXO"
-    base:     str = "Hyderabad, IN (UTC+05:30)"
-    degree:   str = "B.Tech CSE, AI & ML — KPRIT, 2022-2026"
-    ships:    tuple = ("retrieval systems", "agentic pipelines", "Next.js products")
-    depth:    tuple = ("Python", "TypeScript", "PyTorch", "Node.js")
-    open_to:  str = "SWE / AI-platform / product-engineering roles, 2026"
-
-    def __str__(self) -> str:
-        return f"{self.name} — {self.role}"
+```console
+shiva@hyderabad:~$ neofetch --profile
+──────────────────────────────────────────────────────────────────────
+  name        Shiva Ganesh Talikota
+  role        Founder & Product Engineer @ matriXO   (2023 → now)
+  location    Hyderabad, IN · UTC+05:30
+  degree      B.Tech CSE (AI & ML) · KPRIT · graduated May 2026
+  kernel      agentic AI · multi-agent systems · full-stack product
+  shell       TypeScript (strict) · Python 3.11 · Next.js · FastAPI
+  uptime      matriXO 99.9% · 2,000+ users served
+  packages    afterself · automapp · pAIr · matriXO · DevAgentic
+  speaks      Telugu · English · Hindi · French
+  status      ● open to full-time roles  ● taking freelance projects
+──────────────────────────────────────────────────────────────────────
 ```
 
-I work on the product side of applied AI: taking a model or a retrieval pipeline that works in a notebook and turning it into something with a URL, auth, error states, and a person on the other end using it. Most of my time goes to **matriXO**, an EdTech platform that maps what students actually learn in college against what roles actually ask for, and closes the gap with targeted recommendations.
+I build AI systems that actually ship. I founded **[matriXO](https://matrixo.in)** in my second year of college to fix a problem I kept running into: you finish a degree with no real sense of which parts of it employers care about. matriXO lines what a student has covered against what job listings ask for, and points them at what's missing. I've engineered every part of it — product, architecture, code, releases — from zero to 2,000+ users.
 
-The rest goes to retrieval systems. I care about the unglamorous parts — chunking strategy, whether the retriever surfaced the right passage, and whether the answer cites something a user can verify. A confident wrong answer is worse than no answer, especially in compliance and education.
-
-I also run **[@stable.speaks](https://instagram.com/stable.speaks)** (44K+), where I explain AI and career tooling to students. Teaching a concept to 44,000 people who will call you out is a fast way to find the holes in your own understanding.
+The work I like most sits underneath the product: **agent systems with hard boundaries.** My rule for automapp is that *the model proposes, it never executes*. My rule for pAIr is that *every eligibility claim cites a document a user can open*. A confident wrong answer is worse than no answer.
 
 <div align="center">
 
-![Audience](https://img.shields.io/badge/@stable.speaks-44.1K_followers-E4405F?style=flat-square&logo=instagram&logoColor=white)
-![CSR Summit](https://img.shields.io/badge/CSR_Summit_2025-1000%2B_attendees_organised-4338ca?style=flat-square)
-![T-Hub](https://img.shields.io/badge/T--Hub_Hyderabad-200%2B_at_talk-7c3aed?style=flat-square)
-![Workshops](https://img.shields.io/badge/Agentic_AI-workshop_delivered-0f172a?style=flat-square)
+![Users](https://img.shields.io/badge/matriXO-2%2C000%2B_users-7c3aed?style=flat-square)
+![Uptime](https://img.shields.io/badge/uptime-99.9%25-22c55e?style=flat-square)
+![SAP](https://img.shields.io/badge/SAP_Code_Unnati_4.0-Runner--Up-0FAAFF?style=flat-square&logo=sap&logoColor=white)
+![Microsoft](https://img.shields.io/badge/Microsoft-4×_speaker-5E5E5E?style=flat-square&logo=microsoft&logoColor=white)
+![Guinness](https://img.shields.io/badge/Agentathon_2025-Guinness_World_Record_event-f59e0b?style=flat-square)
+![Talks](https://img.shields.io/badge/talks_%26_events-20%2B-4338ca?style=flat-square)
 
 </div>
 
 ---
 
-## Systems I've Built
+## `> ls ./systems --featured`
 
 <table>
 <tr>
-<th align="left" width="18%">Project</th>
-<th align="left" width="30%">Problem</th>
-<th align="left" width="34%">How I approached it</th>
-<th align="left" width="18%">Stack</th>
-</tr>
+<td valign="top">
 
+### 🕯️ afterself — *the part of you that stays*
+`newest launch` · `2026` · [live](https://afterself-pink.vercel.app) · [source](https://github.com/shivaganeshtalikota/afterself)
+
+**An AI digital twin your family can still talk to.** Afterself interviews you about your life, learns how you actually text, and replies the way you would — so the people you love can chat with it now, and long after you're gone.
+
+<table>
 <tr>
-<td valign="top">
+<td width="50%" valign="top">
 
-**matriXO**<br/>
-`in production`<br/>
-[matrixo.in](https://matrixo.in)
-
-</td>
-<td valign="top">College curricula and hiring requirements drift apart. Students find out at placement season, which is far too late to act on.</td>
-<td valign="top">Model coursework and job descriptions in the same skill space, diff them per student, and recommend the shortest path across the gap. Product surface is a Next.js app over a Node API, with the scoring/recommendation work isolated in a Python service so it can change without redeploying the frontend.</td>
-<td valign="top">
-
-`Next.js` `Node.js`<br/>`Python` `MongoDB`<br/>`Vercel`
+**How the twin is built**
+- **12-chapter AI life interviewer** with voice dictation in Indian languages
+- **Mini-IPIP Big Five** personality profile + tuning dials
+- **WhatsApp chat import parsed in the browser** — learns message length, slang, code-mixing
+- Memory extraction with structured output; streaming chat with memory retrieval
+- **"That's not me"** corrections feed straight back into the twin
+- Speaks **Telugu, Hindi, Tamil, Kannada, Malayalam & English**, mixed the way you text
 
 </td>
-</tr>
+<td width="50%" valign="top">
 
-<tr>
-<td valign="top">
-
-**pAIr**<br/>
-`Code Unnati Marathon 4.0`<br/>
-[demo](https://pair-code-unnati-proj.vercel.app) · [code](https://github.com/shivaganeshtalikota/pAIr-764)
-
-</td>
-<td valign="top">An MSME owner cannot read 400 pages of scheme documentation to find the three subsidies they qualify for — and a hallucinated eligibility answer costs them a rejected application.</td>
-<td valign="top">RAG over the government scheme corpus rather than a fine-tune, so the source of every claim stays inspectable. Documents chunked with overlap to survive clause boundaries, embedded into a vector index, top-<em>k</em> retrieved per query, and generation constrained to the retrieved context with citations attached. If retrieval returns nothing relevant, the system says so instead of improvising.</td>
-<td valign="top">
-
-`Python` `RAG`<br/>`embeddings`<br/>`Next.js` `Vercel`
+**Trust model — rules every twin follows**
+- Always identifies as an AI; never asks for money, OTPs, or bank details
+- Only talks about what you told it — **says "I don't know" instead of inventing**
+- Memories, transcripts & chats **encrypted at rest, AES-256-GCM, per-twin keys**
+- Every query scoped to the signed-in user's twin; webhooks signature-verified
+- Full **"Twin Package" export** and one-click account deletion
+- Razorpay (UPI) + Stripe billing with **idempotent webhook fulfilment**
 
 </td>
 </tr>
+</table>
 
-<tr>
-<td valign="top">
-
-**Amazon ML Challenge**<br/>
-`competition`
-
-</td>
-<td valign="top">Extract structured entity values — weight, volume, dimensions — directly from raw product listing images at catalogue scale.</td>
-<td valign="top">Two-stage pipeline: a vision pass to localise and read text off the packaging, then a unit-aware parser that normalises every extracted value to canonical units. The parser mattered more than the model — "500 g", "0.5kg" and "500gm" are the same fact, and scoring punished every disagreement.</td>
-<td valign="top">
-
-`PyTorch` `OpenCV`<br/>`Python`
+`Next.js` `TypeScript` `Postgres (Neon)` `Firebase Auth` `Claude` `Groq → OpenRouter → Gemini fallback` `Razorpay` `Stripe` `Vercel Cron`
 
 </td>
 </tr>
+</table>
 
+<table>
 <tr>
-<td valign="top">
+<td width="50%" valign="top">
 
-**PropChain**<br/>
-`prototype`
+### 🎓 matriXO
+`Founder & Product Engineer` · `2023 → now` · [matrixo.in](https://matrixo.in)
+
+Maps what a student has actually covered in college against what job listings ask for, then closes the gap with targeted recommendations.
+
+- **0 → 2,000+ users**, **99.9% uptime** held
+- TypeScript in strict mode end to end
+- Also runs **DevAgentic 1.0**, our agentic-AI workshop series at DraperU India, with speakers from Microsoft
+
+`Next.js 14` `React` `TypeScript` `Firebase Auth` `Firestore` `Cloud Storage` `Vercel`
 
 </td>
-<td valign="top">Real-estate investment has a floor price that excludes most people. Fractional ownership needs a trustworthy ledger of who owns what share.</td>
-<td valign="top">Tokenised property equity as transferable on-chain units, with ownership and transfer logic in Solidity contracts and a Hardhat local chain for tests. Deliberately still a prototype — the contract surface needs an audit before it touches anything real, and I would rather say that than ship it.</td>
-<td valign="top">
+<td width="50%" valign="top">
 
-`Solidity` `Hardhat`<br/>`Web3.js` `React`
+### ⚙️ automapp
+`Solo build` · `2026` · [source](https://github.com/shivaganeshtalikota/automapp)
+
+Describe an outcome in one sentence. An LLM planner compiles it into a validated workflow document; a deterministic engine executes it. **There is no code path from model output to running code.**
+
+- Zod-validated DSL — conditions are a typed expression tree, never `eval`
+- Inbound email treated as hostile; step list frozen before any message is opened
+- SSRF defence re-resolves DNS on every redirect hop, refuses private ranges incl. `169.254.169.254`
+- OAuth tokens encrypted at rest (AES-256-GCM) · **60 offline tests**
+
+`Next.js 16` `React 19` `TypeScript` `Drizzle ORM` `libSQL/Turso` `Zod`
 
 </td>
 </tr>
-
 <tr>
-<td valign="top">
+<td width="50%" valign="top">
 
-**Psypher Bot**<br/>
-`research`
+### 🏛️ pAIr
+`Team Lead · AI Systems Architect` · `2026` · [demo](https://pair-code-unnati-proj.vercel.app) · [source](https://github.com/shivaganeshtalikota/pAIr-764)
 
-</td>
-<td valign="top">Support conversations need to react to how someone is writing, not just what they asked.</td>
-<td valign="top">Sentiment and intent classification over each user turn, conditioning which response strategy the bot selects. Built explicitly as a research artefact, not a clinical tool — that boundary is a design constraint, not a disclaimer.</td>
-<td valign="top">
+🥈 **Runner-Up — SAP Code Unnati Innovation Marathon 4.0.** A compliance and government-scheme navigator for Indian MSMEs, built by a team of five.
 
-`Python` `NLTK`<br/>`TensorFlow`
+- **7-stage multi-agent pipeline**, one Python module per agent behind an orchestrator
+- **FAISS** over **768-dim Gemini embeddings** across a **310-document** policy corpus
+- Covers CGTMSE, PMEGP, MUDRA, Startup India, Udyam
+- Answers in **15+ Indian languages**
 
-</td>
-</tr>
-
-<tr>
-<td valign="top">
-
-**Nutri Advice**<br/>
-`MVP`
+`Python 3.11` `FastAPI` `Gemini 2.5 Flash` `FAISS` `Firebase` `React 18` `Vite`
 
 </td>
-<td valign="top">Generic nutrition guidance ignores individual constraints, so nobody follows it.</td>
-<td valign="top">Recommendation over a nutrient-profile model with user constraints as hard filters, wrapped in a React Native client so it lives where people actually make food decisions.</td>
-<td valign="top">
+<td width="50%" valign="top">
 
-`scikit-learn`<br/>`React Native`
+### 🌐 talikotaharikrishna.com
+`Build & deploy` · `2026` · [live](https://talikotaharikrishna.com) · [source](https://github.com/shivaganeshtalikota/THK-Website)
+
+A production site for a public figure, on its own domain. Real client work with a real audience watching.
+
+- Owned the build, domain, and deploy pipeline through to production
+- Authored **49 of 52** commits
+
+`React` `Vite` `JavaScript` `Vercel`
 
 </td>
 </tr>
 </table>
 
 <details>
-<summary><b>Experiments, workshops &amp; hackathon builds</b></summary>
+<summary><b><code>> ls ./systems --all</code> — more builds, experiments &amp; earlier work</b></summary>
 
 <br/>
 
 | Project | What it is | Stack | Link |
 |---|---|---|---|
-| **agentic-ai-workshop-avn** | Teaching material from an Agentic AI workshop I ran — tool-calling loops built up from scratch | `Python` | [Repo](https://github.com/shivaganeshtalikota/agentic-ai-workshop-avn) |
-| **scanseqjs** | Browser-side sequence scanning — kept the work off the server entirely | `JavaScript` | [Live](https://scanseqjs.vercel.app) |
-| **infinova-hackathon** | Hackathon build, shipped inside the time box | `JavaScript` | [Live](https://infinova-hackathon.vercel.app) |
-| **matrixo-website-deployment** | matriXO Web Dev Internship — technical evaluation R1 | `TypeScript` | [Live](https://matrixo-website-deployment.vercel.app) |
-| **THK-Website** | Client site, spec to deploy | `JavaScript` | [Live](https://talikotaharikrishna.vercel.app) |
-| **snake-game** | Collision detection and a game loop, written for fun | `JavaScript` | [Play](https://snake-game-beige-mu.vercel.app) |
+| **anti-slop-design** | A Claude skill + checker that keeps vibe-coded websites from looking AI-generated | `Python` | [repo](https://github.com/shivaganeshtalikota/anti-slop-design) |
+| **shivaganesht-portfolio-web** | This portfolio — Next.js 16, Tailwind v4, hand-written WebGL hero | `TypeScript` | [live](https://shivaganeshtalikota.vercel.app) · [repo](https://github.com/shivaganeshtalikota/shivaganesht-portfolio-web) |
+| **itdp-telangana** | Website for iTDP Telangana | `JavaScript` | [live](https://itdp-telangana.vercel.app) |
+| **phonerevive-website** | Smartphone-repair business site, Next.js static export | `TypeScript` | [live](https://phonerevive.vercel.app) |
+| **school-lms-android-app** | School LMS for Android | `Kotlin` | [repo](https://github.com/shivaganeshtalikota/school-lms-android-app) |
+| **agentic-ai-workshop-avn** | Material from the agentic-AI workshop I ran for 350+ students at AVNIET | `Python` | [repo](https://github.com/shivaganeshtalikota/agentic-ai-workshop-avn) |
+| **matrixo-website-deployment** | matriXO web-dev internship — technical evaluation round 1 | `TypeScript` | [live](https://matrixo-website-deployment.vercel.app) |
+| **scanseqjs** | Browser-side sequence scanning | `JavaScript` | [live](https://scanseqjs.vercel.app) |
+| **snake-game** | Game loop + collision detection, for fun | `JavaScript` | [play](https://snake-game-beige-mu.vercel.app) |
+| **PropChain** *(earlier)* | Fractional real-estate ownership via tokenised smart contracts | `Solidity` `Web3.js` | — |
+| **Psypher Bot** *(earlier)* | NLP + sentiment research chatbot for mental-health support | `Python` `NLTK` | — |
+| **Nutri Advice** *(earlier)* | ML nutrition recommender with a React Native client | `scikit-learn` | — |
+| **Amazon ML Challenge** *(earlier)* | Entity extraction from product images | `PyTorch` `OpenCV` | — |
 
 </details>
 
 ---
 
-## How pAIr Works
+## `> cat ./architecture/*.mmd`
 
-The retrieval path is where the engineering decisions live, so here it is end to end:
+### automapp — the model proposes, it never executes
 
 ```mermaid
 flowchart LR
-    A["MSME scheme docs<br/>PDF · circulars"] --> B["Chunk<br/>overlap preserves<br/>clause context"]
-    B --> C["Embed"]
-    C --> D[("Vector index")]
+    U["💬 One sentence<br/>'save AI job emails<br/>to my tracker'"] --> P["LLM planner"]
 
-    Q["User query<br/>'Am I eligible?'"] --> E["Embed query"]
-    E --> F["Top-k retrieve"]
-    D --> F
+    subgraph TRUST["🔒 deterministic zone — no model output runs here"]
+        direction LR
+        V["Zod DSL<br/>validator"] --> G["graph integrity +<br/>data-dependency check"]
+        G --> K["permission check<br/>vs. granted scopes"]
+        K --> E["engine"]
+        E --> C["connectors<br/>Gmail · Sheets ·<br/>Telegram · HTTP"]
+    end
 
-    F --> G{"Relevant<br/>context?"}
-    G -->|no| H["Decline<br/>· no invented eligibility"]
-    G -->|yes| I["Generate<br/>grounded in retrieved text"]
-    I --> J["Answer + citations<br/>· user can verify source"]
+    P -->|"workflow doc<br/>(data, not code)"| V
+    V -.->|"rejected"| X["✗ refuse"]
+    M["📧 inbound email<br/>(hostile)"] -.->|"body never reaches planner"| E
 
-    style H fill:#7f1d1d,stroke:#ef4444,color:#fff
-    style J fill:#14532d,stroke:#22c55e,color:#fff
-    style D fill:#312e81,stroke:#818cf8,color:#fff
+    style TRUST fill:#0f172a,stroke:#818cf8,color:#e2e8f0
+    style X fill:#7f1d1d,stroke:#ef4444,color:#fff
+    style M fill:#422006,stroke:#f59e0b,color:#fff
 ```
 
-The branch at `G` is the whole point. Anything that ships an eligibility answer to a small business owner needs a path where it refuses, and the citation trail exists so the user never has to take the model's word for it.
+The planner can only emit a workflow the DSL already allows, and the step list is frozen before any email is opened — so an instruction hidden inside a message has nothing left to widen.
+
+### pAIr — seven agents, one orchestrator
+
+```mermaid
+flowchart LR
+    D[("310 policy docs<br/>FAISS · 768-d<br/>Gemini embeddings")]
+    Q["MSME query<br/>any of 15+ languages"] --> O{{"orchestrator"}}
+
+    O --> A1["1 · ingestion"] --> A2["2 · reasoning"] --> A3["3 · planning"] --> A4["4 · execution"]
+    A4 --> A5["5 · verification"] --> A6["6 · explanation"] --> A7["7 · scoring"]
+    D <--> A2
+    D <--> A5
+    A7 --> R["scheme matches + citations<br/>CGTMSE · PMEGP · MUDRA ·<br/>Startup India · Udyam"]
+
+    style D fill:#312e81,stroke:#818cf8,color:#fff
+    style A5 fill:#14532d,stroke:#22c55e,color:#fff
+    style R fill:#14532d,stroke:#22c55e,color:#fff
+```
+
+Verification is its own stage on purpose: an eligibility answer that reaches a small-business owner has to survive a second pass against the retrieved source before it's explained to them.
 
 ---
 
-## Tech
+## `> cat ./toolkit.json`
 
 <div align="center">
 
-**Ship with these regularly**
+**Languages**
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+![Java](https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
+![SQL](https://img.shields.io/badge/SQL-336791?style=flat-square&logo=postgresql&logoColor=white)
+![Swift](https://img.shields.io/badge/Swift-F05138?style=flat-square&logo=swift&logoColor=white)
+![Kotlin](https://img.shields.io/badge/Kotlin-7F52FF?style=flat-square&logo=kotlin&logoColor=white)
+![C](https://img.shields.io/badge/C-A8B9CC?style=flat-square&logo=c&logoColor=black)
+![Solidity](https://img.shields.io/badge/Solidity-363636?style=flat-square&logo=solidity&logoColor=white)
+
+**Web & software engineering**
+
 ![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white)
 ![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)
 ![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white)
+![Tailwind](https://img.shields.io/badge/Tailwind_v4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
+![Zod](https://img.shields.io/badge/Zod-3E67B1?style=flat-square&logo=zod&logoColor=white)
+![Drizzle](https://img.shields.io/badge/Drizzle_ORM-C5F74F?style=flat-square&logo=drizzle&logoColor=black)
+![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)
+
+**AI & data**
+
+![Gemini](https://img.shields.io/badge/Gemini_2.5-8E75B2?style=flat-square&logo=googlegemini&logoColor=white)
+![FAISS](https://img.shields.io/badge/FAISS-0467DF?style=flat-square&logo=meta&logoColor=white)
 ![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)
-![Pandas](https://img.shields.io/badge/Pandas-150458?style=flat-square&logo=pandas&logoColor=white)
-![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=flat-square&logo=mongodb&logoColor=white)
-![Tailwind](https://img.shields.io/badge/Tailwind-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
-![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
-![Vercel](https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white)
-
-**Working knowledge — used on real projects, still deepening**
-
 ![TensorFlow](https://img.shields.io/badge/TensorFlow-FF6F00?style=flat-square&logo=tensorflow&logoColor=white)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white)
 ![OpenCV](https://img.shields.io/badge/OpenCV-5C3EE8?style=flat-square&logo=opencv&logoColor=white)
-![Java](https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
-![C](https://img.shields.io/badge/C-A8B9CC?style=flat-square&logo=c&logoColor=black)
-![Kotlin](https://img.shields.io/badge/Kotlin-7F52FF?style=flat-square&logo=kotlin&logoColor=white)
-![Solidity](https://img.shields.io/badge/Solidity-363636?style=flat-square&logo=solidity&logoColor=white)
-![React Native](https://img.shields.io/badge/React_Native-20232A?style=flat-square&logo=react&logoColor=61DAFB)
+
+**Cloud & databases**
+
+![Firebase](https://img.shields.io/badge/Firebase-DD2C00?style=flat-square&logo=firebase&logoColor=white)
 ![Google Cloud](https://img.shields.io/badge/Google_Cloud-4285F4?style=flat-square&logo=googlecloud&logoColor=white)
+![Azure](https://img.shields.io/badge/Azure-0078D4?style=flat-square&logo=microsoftazure&logoColor=white)
+![AWS](https://img.shields.io/badge/AWS-232F3E?style=flat-square&logo=amazonwebservices&logoColor=white)
+![Turso](https://img.shields.io/badge/Turso-4FF8D2?style=flat-square&logo=turso&logoColor=black)
+![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=flat-square&logo=mongodb&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white)
+![Vercel](https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white)
+
+**Web3**
+
+![Solidity](https://img.shields.io/badge/Smart_contracts-363636?style=flat-square&logo=solidity&logoColor=white)
+![ERC-1155](https://img.shields.io/badge/ERC--1155-3C3C3D?style=flat-square&logo=ethereum&logoColor=white)
+![Avalanche](https://img.shields.io/badge/Avalanche-E84142?style=flat-square&logo=avalanche&logoColor=white)
+![Algorand](https://img.shields.io/badge/Algorand-000000?style=flat-square&logo=algorand&logoColor=white)
 
 **Concepts I work in**
 
-`RAG` · `vector search & embeddings` · `agentic tool-calling loops` · `transformers & attention` · `recommender systems` · `computer vision pipelines` · `REST API design` · `CI/CD`
+`agentic AI` · `multi-agent orchestration` · `RAG & vector search` · `prompt-injection defence` · `SSRF hardening` · `auth & RBAC` · `typed DSLs` · `CI/CD` · `Lean & Six Sigma`
 
 </div>
 
 ---
 
-## Experience
+## `> git log --experience`
 
-| When | Role | What it involved |
-|---|---|---|
-| **2024 – Present** | **Product Development Engineer** — matriXO, Hyderabad | Own the product surface end to end: architecture, Next.js/Node build-out, the Python recommendation service, and release. |
-| **2025** | **Core Team** — CSR Summit 2025 | Operations for a 1000+ attendee summit — logistics, scheduling, on-day execution. |
-| **2024** | **Speaker** — T-Hub Hyderabad | Talk on EdTech systems to 200+ founders and students. |
-| **2023 – Present** | **Creator** — [@stable.speaks](https://instagram.com/stable.speaks) | 44.1K+ following. AI tooling and career engineering, explained for students. |
-| — | **Intern** — Student Tribe · Ex-**TurboHire** · **Crowdsource by Google India** | Product and data work across hiring tech and open data collection. |
-| **2022 – 2026** | **B.Tech CSE (AI &amp; ML)** — KPRIT, Hyderabad | Coursework in ML, DL, DSA, systems. |
+```diff
++ 2023 → now     matriXO ·························· Founder & Product Engineer
++ Mar–Jun 2026   Dell Technologies India ··········· Tech & Media Team Ambassador
++ 2025           Student Tribe ····················· Media & Marketing · "Prost. Campus Hero"
++ Apr–Jul 2024   Intel® Unnati Industrial Training · AI Intern Trainee
++ 2024           TurboHire ························· Intern · +20% operational efficiency
++ 2024           Wission Talks ····················· Core Team
++ Oct 23–Mar 24  OSSEB ····························· Technical Lead · IoT / Arduino
+! Nov 22–May 26  KPRIT ····························· B.Tech CSE (AI & ML) — graduated
+```
 
-Also building **OSSEB**.
+<details>
+<summary><b>What each role involved</b></summary>
+
+<br/>
+
+| Role | Detail |
+|---|---|
+| **matriXO** — Founder & Product Engineer | Directed end-to-end development, scaling 0 → 2,000+ users at 99.9% uptime. Next.js 14, React, strict TypeScript, Firebase Auth, Firestore, Cloud Storage on Vercel. Runs DevAgentic 1.0 at DraperU India. Engineering, product, marketing and ops in the same week. |
+| **Dell Technologies India** — Ambassador | Represented Dell across two AI-focused events running hands-on testing of their new AI laptops; engaged 100+ attendees. |
+| **Student Tribe** — Media & Marketing | Led media and marketing for a student platform; recognised with the Prost. Campus Hero honour. |
+| **Intel® Unnati** — AI Intern Trainee | Applied AI, ML and NLP through industry-focused projects and structured training. |
+| **TurboHire** — Intern | Drove strategic initiatives that increased operational efficiency by 20%, applying Lean and Six Sigma. |
+| **Wission Talks** — Core Team | Programming, operations and community growth. |
+| **OSSEB** — Technical Lead | Led the technical team on IoT and Arduino projects from planning through execution; mentored peers. |
+
+</details>
 
 ---
 
-## GitHub
+## `> cat ./talks.log`
+
+| Year | Where | Role |
+|---|---|---|
+| 2024–26 | **Microsoft, Hyderabad** — 4 sessions incl. *Generative AI Summit* and *GitHub Copilot Dev Days Telangana* (1,100+ registrations in a day) | Speaker |
+| 2025 | **Indian School of Business** — AiVi 2025 | Startup pitch · shortlisted |
+| 2025 | **AVNIET** — agentic AI, 350+ students | Speaker |
+| 2025 | **JBIET** — Creativity & Innovation | Guest speaker |
+| 2025 | **South India's CSR Summit 2025** | Director — Sponsorship Relations |
+| 2025 | **Agentathon 2025**, GDG Hyderabad — Guinness World Record for largest agentic-AI hackathon (2,089 participants) | Participant · certificate |
+| 2024 | **AI Day** — CodeWave Hub at LIET | Speaker |
+| 2024 | **T-Hub Hyderabad** — got to ask Bob Metcalfe what he wants to build on Ethernet next | Audience 🙂 |
+| ongoing | **DevAgentic** — matriXO's agentic-AI workshop series at DraperU India | Host |
+
+Full list with photos → [shivaganeshtalikota.vercel.app/speaking](https://shivaganeshtalikota.vercel.app/speaking)
+
+---
+
+## `> gh api /users/shivaganeshtalikota`
 
 <div align="center">
 
@@ -284,30 +369,43 @@ Also building **OSSEB**.
 
 ---
 
-## What I'm Working Through Next
+## `> cat ./now.md`
 
-Things currently open on my desk, not a curriculum:
+*In the spirit of [nownownow.com](https://nownownow.com) — mirrors [/now](https://shivaganeshtalikota.vercel.app/now) on my site.*
 
-- **Evaluating retrieval, not vibes** — building a labelled question set for pAIr so retrieval quality is a number that moves, instead of a judgement call after five manual queries.
-- **Agentic loops that fail well** — tool-calling agents are easy to demo and hard to make recover from a bad tool response. Working on retry and fallback behaviour that does not spiral.
-- **Serving models cheaply** — batching, caching and quantisation, because inference cost is a product constraint for a student-facing platform, not an implementation detail.
-- **Reading** — the attention and retrieval literature, and other people's production post-mortems, which teach more per page than most papers.
+```yaml
+building:
+  - automapp: hardening the connector layer, writing the docs I keep wishing existed
+  - matriXO:  recommendation quality
+running:
+  - DevAgentic workshops at DraperU India
+  - 1:1 sessions on Topmate — mostly students chasing a first role
+learning:
+  - WebGL by hand, no library (the hero on my site came out of this)
+  - evaluation for agent systems — still mostly an unsolved mess
+```
 
 ---
 
-## Open To
+## `> ./contact --open-to`
 
-**Roles** — Product Development Engineer · Software Engineer (Full-Stack / AI-Platform) · Applied ML Engineer
+**Roles** — Product Engineer · Software Engineer (full-stack / AI platform) · Applied AI Engineer — **full-time**
 
-**Available** — internships and part-time now · full-time from mid-2026 (graduating B.Tech CSE, AI & ML)
+**Freelance** — available for contract work: production websites taken from spec to deploy on your own domain, AI features and agent integrations added to existing products, and MVPs built end to end. Recent client work: [talikotaharikrishna.com](https://talikotaharikrishna.com), [iTDP Telangana](https://itdp-telangana.vercel.app), [Phone Revive](https://phonerevive.vercel.app).
+
+**Also** — speaking on agentic AI and building as a student · hands-on AI workshops · tech-brand collaborations
 
 **Location** — Hyderabad · remote · open to relocating within India
 
-**What I bring on day one** — shipping Next.js and Node products, Python services, retrieval systems that are honest about what they do not know, and the habit of finishing things and putting them in front of users.
+**Day one** — shipping Next.js/TypeScript products and Python services, agent pipelines with real trust boundaries, and the habit of finishing things and putting them in front of users.
 
-If you are hiring for any of that, or you want a second pair of hands on an AI product, **[email me](mailto:shivaganesht@icloud.com)** or **[reach me on LinkedIn](https://linkedin.com/in/shivaganesht)**. I reply to everything.
+<div align="center">
 
----
+[![Work with me](https://img.shields.io/badge/Work_with_me-shivaganeshtalikota.vercel.app-4338ca?style=for-the-badge&logo=vercel&logoColor=white)](https://shivaganeshtalikota.vercel.app/work-with-me)
+[![Freelance](https://img.shields.io/badge/Freelance-start_a_project-22c55e?style=for-the-badge&logo=upwork&logoColor=white)](mailto:shivaganesht@icloud.com?subject=Freelance%20project)
+[![Topmate](https://img.shields.io/badge/Topmate-book_a_1%3A1_·_5★-E44332?style=for-the-badge)](https://topmate.io/shivaganesht)
+
+</div>
 
 <details>
 <summary><b>Certifications</b></summary>
@@ -316,6 +414,7 @@ If you are hiring for any of that, or you want a second pair of hands on an AI p
 
 | Certification | Issuer | Year |
 |---|---|---|
+| Agentathon 2025 — Guinness World Records participation | GDG Hyderabad | 2025 |
 | Google Cloud Arcade Program | Google Cloud | 2024 |
 | Introduction to MongoDB | MongoDB University | 2024 |
 | Cybersecurity Awareness | Industry | 2024 |
@@ -336,14 +435,15 @@ My earlier account **[@shivaganesht](https://github.com/shivaganesht)** — whic
 
 <div align="center">
 
-[![Portfolio](https://img.shields.io/badge/Portfolio-shivaganesht.vercel.app-4338ca?style=for-the-badge&logo=vercel&logoColor=white)](https://shivaganesht.vercel.app)
+[![Portfolio](https://img.shields.io/badge/Portfolio-shivaganeshtalikota.vercel.app-4338ca?style=for-the-badge&logo=vercel&logoColor=white)](https://shivaganeshtalikota.vercel.app)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-shivaganesht-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/shivaganesht)
-[![Instagram](https://img.shields.io/badge/Instagram-stable.speaks-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://instagram.com/stable.speaks)
-[![GeeksforGeeks](https://img.shields.io/badge/GfG-shivaganesht-2F8D46?style=for-the-badge&logo=geeksforgeeks&logoColor=white)](https://www.geeksforgeeks.org/user/shivaganesht/)
+[![Instagram](https://img.shields.io/badge/Instagram-shivaganesh.speaks-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://instagram.com/shivaganesh.speaks)
+[![Topmate](https://img.shields.io/badge/Topmate-shivaganesht-E44332?style=for-the-badge)](https://topmate.io/shivaganesht)
+[![matriXO](https://img.shields.io/badge/matriXO-matrixo.in-7c3aed?style=for-the-badge&logo=googlechrome&logoColor=white)](https://matrixo.in)
 [![Email](https://img.shields.io/badge/Email-shivaganesht@icloud.com-EA4335?style=for-the-badge&logo=maildotru&logoColor=white)](mailto:shivaganesht@icloud.com)
 
 <br/>
 
-<img width="100%" src="assets/footer.svg" alt="Building from Hyderabad, India — open to 2026 roles" />
+<img width="100%" src="assets/footer.svg" alt="Building from Hyderabad, India — open to full-time roles and freelance work" />
 
 </div>

@@ -9,5 +9,5 @@
   <rect width="1000" height="110" fill="url(#fg)"/>
   <path d="M0 30 Q 250 62 500 30 T 1000 34 V0 H0 Z" fill="#0d1117" opacity="0.65"/>
   <path d="M0 14 Q 250 46 500 12 T 1000 18 V0 H0 Z" fill="#0d1117"/>
-  <text x="500" y="82" text-anchor="middle" font-family="'JetBrains Mono','Fira Code',ui-monospace,'SF Mono',Consolas,monospace" font-size="13" fill="#c7d2fe">Building from Hyderabad, India &#183; open to 2026 roles</text>
+  <text x="500" y="82" text-anchor="middle" font-family="'JetBrains Mono','Fira Code',ui-monospace,'SF Mono',Consolas,monospace" font-size="13" fill="#c7d2fe">Building from Hyderabad, India &#183; open to full-time roles &amp; freelance work</text>
 </svg>
