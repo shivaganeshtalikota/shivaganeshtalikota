@@ -31,6 +31,7 @@ shiva@hyderabad:~$ neofetch --profile
 ──────────────────────────────────────────────────────────────────────
   name        Shiva Ganesh Talikota
   role        Founder & Product Engineer @ matriXO   (2023 → now)
+  day job     ROC Specialist @ Amazon                (Oct 2026 → now)
   location    Hyderabad, IN · UTC+05:30
   degree      B.Tech CSE (AI & ML) · KPRIT · graduated May 2026
   kernel      agentic AI · multi-agent systems · full-stack product
@@ -42,7 +43,7 @@ shiva@hyderabad:~$ neofetch --profile
 ──────────────────────────────────────────────────────────────────────
 ```
 
-I build AI systems that actually ship. I founded **[matriXO](https://matrixo.in)** in my second year of college to fix a problem I kept running into: you finish a degree with no real sense of which parts of it employers care about. matriXO lines what a student has covered against what job listings ask for, and points them at what's missing. I've engineered every part of it — product, architecture, code, releases — from zero to 2,000+ users.
+I build AI systems that actually ship. I founded **[matriXO](https://matrixo.in)** in my second year of college to fix a problem I kept running into: you finish a degree with no real sense of which parts of it employers care about. matriXO lines what a student has covered against what job listings ask for, and points them at what's missing. I've engineered every part of it — product, architecture, code, releases — from zero to 2,000+ users. Since October 2026 I've also been a **ROC Specialist at Amazon**, and I keep building matriXO and my own products alongside it.
 
 The work I like most sits underneath the product: **agent systems with hard boundaries.** My rule for automapp is that *the model proposes, it never executes*. My rule for pAIr is that *every eligibility claim cites a document a user can open*. A confident wrong answer is worse than no answer.
 
@@ -51,6 +52,7 @@ The work I like most sits underneath the product: **agent systems with hard boun
 ![Users](https://img.shields.io/badge/matriXO-2%2C000%2B_users-7c3aed?style=flat-square)
 ![Uptime](https://img.shields.io/badge/uptime-99.9%25-22c55e?style=flat-square)
 ![SAP](https://img.shields.io/badge/SAP_Code_Unnati_4.0-Runner--Up-0FAAFF?style=flat-square&logo=sap&logoColor=white)
+![Amazon](https://img.shields.io/badge/Amazon-ROC_Specialist-FF9900?style=flat-square&logo=amazon&logoColor=white)
 ![Microsoft](https://img.shields.io/badge/Microsoft-4×_speaker-5E5E5E?style=flat-square&logo=microsoft&logoColor=white)
 ![Guinness](https://img.shields.io/badge/Agentathon_2025-Guinness_World_Record_event-f59e0b?style=flat-square)
 ![Talks](https://img.shields.io/badge/talks_%26_events-20%2B-4338ca?style=flat-square)
@@ -307,6 +309,7 @@ Verification is its own stage on purpose: an eligibility answer that reaches a s
 ## `> git log --experience`
 
 ```diff
++ Oct 2026 → now Amazon ··························· ROC Specialist
 + 2023 → now     matriXO ·························· Founder & Product Engineer
 + Mar–Jun 2026   Dell Technologies India ··········· Tech & Media Team Ambassador
 + 2025           Student Tribe ····················· Media & Marketing · "Prost. Campus Hero"
@@ -324,6 +327,7 @@ Verification is its own stage on purpose: an eligibility answer that reaches a s
 
 | Role | Detail |
 |---|---|
+| **Amazon** — ROC Specialist | Joined in October 2026; current role. |
 | **matriXO** — Founder & Product Engineer | Directed end-to-end development, scaling 0 → 2,000+ users at 99.9% uptime. Next.js 14, React, strict TypeScript, Firebase Auth, Firestore, Cloud Storage on Vercel. Runs DevAgentic 1.0 at DraperU India. Engineering, product, marketing and ops in the same week. |
 | **Dell Technologies India** — Ambassador | Represented Dell across two AI-focused events running hands-on testing of their new AI laptops; engaged 100+ attendees. |
 | **Student Tribe** — Media & Marketing | Led media and marketing for a student platform; recognised with the Prost. Campus Hero honour. |
