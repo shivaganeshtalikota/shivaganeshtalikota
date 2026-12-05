@@ -217,9 +217,6 @@ flowchart LR
     style TRUST fill:#0f172a,stroke:#818cf8,color:#e2e8f0
     style X fill:#7f1d1d,stroke:#ef4444,color:#fff
     style M fill:#422006,stroke:#f59e0b,color:#fff
-
-    classDef default fill:#0a0f1f,stroke:#22d3ee,color:#e6f1ff
-    linkStyle default stroke:#f472b6,stroke-width:1.5px
 ```
 
 The planner can only emit a workflow the DSL already allows, and the step list is frozen before any email is opened — so an instruction hidden inside a message has nothing left to widen.
@@ -240,9 +237,6 @@ flowchart TB
     style D fill:#312e81,stroke:#818cf8,color:#fff
     style A5 fill:#14532d,stroke:#22c55e,color:#fff
     style R fill:#14532d,stroke:#22c55e,color:#fff
-
-    classDef default fill:#0a0f1f,stroke:#22d3ee,color:#e6f1ff
-    linkStyle default stroke:#f472b6,stroke-width:1.5px
 ```
 
 Verification is its own stage on purpose: an eligibility answer that reaches a small-business owner has to survive a second pass against the retrieved source before it's explained to them.
