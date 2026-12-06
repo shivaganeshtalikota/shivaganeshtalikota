@@ -16,6 +16,7 @@
 <br/>
 
 [![Amazon](https://img.shields.io/badge/Amazon-ROC_Specialist_·_primary-FF9900?style=for-the-badge&labelColor=05070f&logo=amazon&logoColor=white)](https://linkedin.com/in/shivaganesht)
+[![Hire me](https://img.shields.io/badge/Freelance-start_a_project-22c55e?style=for-the-badge&labelColor=05070f&logo=rocket&logoColor=white)](https://shivaganeshtalikota.vercel.app/contact?topic=project)
 [![Portfolio](https://img.shields.io/badge/Portfolio-shivaganeshtalikota.vercel.app-4338ca?style=for-the-badge&labelColor=05070f&logo=vercel&logoColor=white)](https://shivaganeshtalikota.vercel.app)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-shivaganesht-0A66C2?style=for-the-badge&labelColor=05070f&logo=linkedin&logoColor=white)](https://linkedin.com/in/shivaganesht)
 [![Email](https://img.shields.io/badge/Email-shivaganesht@icloud.com-EA4335?style=for-the-badge&labelColor=05070f&logo=maildotru&logoColor=white)](mailto:shivaganesht@icloud.com)
@@ -44,7 +45,7 @@ shiva@matrixo:~$ neofetch
                         status    ● open to full-time roles  ● taking freelance
 ```
 
-By day I'm a **ROC Specialist at Amazon** — my primary role since October 2026. Alongside it, I build AI systems that actually ship. I founded **[matriXO](https://matrixo.in)** in my second year of college to fix a problem I kept running into: you finish a degree with no real sense of which parts of it employers care about. matriXO lines what a student has covered against what job listings ask for, and points them at what's missing. I've engineered every part of it — product, architecture, code, releases — from zero to 2,000+ users, and I keep building it and my own products alongside the day job.
+By day I'm a **ROC Specialist at Amazon** — my primary role since October 2026. Alongside it, I build AI systems that actually ship. I founded **[matriXO](https://matrixo.in)** in my second year of college to fix a problem I kept running into: you finish a degree with no real sense of which parts of it employers care about. matriXO lines what a student has covered against what job listings ask for, and points them at what's missing. I've engineered every part of it — product, architecture, code, releases — from zero to 2,000+ users, and I keep building it, my own products and client websites alongside the day job. Thirteen of the things I've built are live right now, on real domains (scroll to `vercel ls`).
 
 The work I like most sits underneath the product: **agent systems with hard boundaries.** My rule for automapp is that *the model proposes, it never executes*. My rule for pAIr is that *every eligibility claim cites a document a user can open*. A confident wrong answer is worse than no answer.
 
@@ -85,7 +86,7 @@ shiva@matrixo:~$ systemctl status primary.service
 <td valign="top">
 
 ### 🕯️ afterself — *the part of you that stays*
-`newest launch` · `2026` · [live](https://afterself-pink.vercel.app) · [source](https://github.com/shivaganeshtalikota/afterself)
+`newest launch` · `2026` · [**open the live app →**](https://afterself-pink.vercel.app)
 
 **An AI digital twin your family can still talk to.** Afterself interviews you about your life, learns how you actually text, and replies the way you would — so the people you love can chat with it now, and long after you're gone.
 
@@ -141,7 +142,7 @@ Maps what a student has actually covered in college against what job listings as
 <td width="50%" valign="top">
 
 ### ⚙️ automapp
-`Solo build` · `2026` · [source](https://github.com/shivaganeshtalikota/automapp)
+`Solo build` · `2026`
 
 Describe an outcome in one sentence. An LLM planner compiles it into a validated workflow document; a deterministic engine executes it. **There is no code path from model output to running code.**
 
@@ -158,7 +159,7 @@ Describe an outcome in one sentence. An LLM planner compiles it into a validated
 <td width="50%" valign="top">
 
 ### 🏛️ pAIr
-`Team Lead · AI Systems Architect` · `2026` · [demo](https://pair-code-unnati-proj.vercel.app) · [source](https://github.com/shivaganeshtalikota/pAIr-764)
+`Team Lead · AI Systems Architect` · `2026` · [**open the live demo →**](https://pair-code-unnati-proj.vercel.app)
 
 🥈 **Runner-Up — SAP Code Unnati Innovation Marathon 4.0.** A compliance and government-scheme navigator for Indian MSMEs, built by a team of five.
 
@@ -172,36 +173,107 @@ Describe an outcome in one sentence. An LLM planner compiles it into a validated
 </td>
 <td width="50%" valign="top">
 
-### 🌐 talikotaharikrishna.com
-`Build & deploy` · `2026` · [live](https://talikotaharikrishna.com) · [source](https://github.com/shivaganeshtalikota/THK-Website)
+### 🛠️ BookADev
+`matriXO product` · `2026` · [**matrixo-ondemand.vercel.app →**](https://matrixo-ondemand.vercel.app)
 
-A production site for a public figure, on its own domain. Real client work with a real audience watching.
+Fixed-price websites, fixes and monthly care for small businesses in Hyderabad, from vetted developers.
 
-- Owned the build, domain, and deploy pipeline through to production
-- Authored **49 of 52** commits
+- Prices shown in rupees up front, paid in parts as the work lands
+- **30-day warranty** on every build
+- Monthly care plans so the site stays healthy after launch
 
-`React` `Vite` `JavaScript` `Vercel`
+`Next.js` `TypeScript` `Vercel`
 
 </td>
 </tr>
 </table>
 
+<img width="100%" src="assets/divider.svg" alt="" />
+
+## `> ls ./clients --live`
+
+> Paid work for real businesses, live on their own domains. **Want one for your business? [Start a project →](https://shivaganeshtalikota.vercel.app/contact?topic=project)**
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+### 📱 Phone Revive
+[**phonerevive.in →**](https://www.phonerevive.in) · `Freelance` · `design, build & deploy`
+
+A smartphone-repair shop in Secunderabad & Hyderabad. The site shows clear prices for **1,000+ phone models** and turns visits into bookings.
+
+- Admin panel for bookings, prices & insights; **the client's own Google Sheet is the database**
+- Instant email alert per booking, 15-minute follow-up on unfinished ones, nightly summary
+- One-tap WhatsApp status updates for customers
+
+`Next.js 16` `React 19` `TypeScript` `Apps Script` `Vercel`
+
+</td>
+<td width="50%" valign="top">
+
+### 🏗️ VIPL Constructions
+[**viplconstructions.com →**](https://www.viplconstructions.com) · `Freelance` · `build & deploy`
+
+A Hyderabad civil-construction firm, established 2013: civil construction, structural fabrication, architectural services and detailing. Built so people searching for a contractor find the work and get in touch.
+
+`React` `Vite` `Cloudflare`
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### 🛕 Talikota Hari Krishna
+[**talikotaharikrishna.com →**](https://www.talikotaharikrishna.com) · `Freelance` · `build & deploy`
+
+The public site of a Trust Board Member of the Sri Kanaka Durga Temple, Indrakeeladri, Vijayawada, in **English and Telugu**. Real client work with a real audience watching.
+
+- Owned the build, domain and deploy pipeline through to production
+- Authored **49 of 52** commits
+
+`React` `Vite` `Vercel`
+
+</td>
+<td width="50%" valign="top">
+
+### 🗳️ iTDP Telangana
+[**itdptelangana.com →**](https://itdptelangana.com) · `Freelance` · `rebuild from scratch`
+
+Rebuilt the site of the IT wing of the Telugu Desam Party in Telangana, replacing an old site-builder page.
+
+- Programmes across the state with photos, **English + Telugu**
+- Make-your-own campaign poster maker
+- Content edited from an admin console that commits straight to the repo; member registration kept working through the switch
+
+`React` `Vite` `Tailwind` `Vercel`
+
+</td>
+</tr>
+</table>
+
+<div align="center">
+<img width="100%" src="assets/deploys.svg" alt="vercel ls: 13 live production deployments. Client: phonerevive.in, viplconstructions.com, talikotaharikrishna.com, itdptelangana.com. Product: Afterself, matriXO, BookADev, pAIr. Lab: ScanSeq, NEXUS, Tetris 3D, Invoice dApp, Snake." />
+</div>
+
+
 <details>
-<summary><b><code>> ls ./systems --all</code> — more builds, experiments &amp; earlier work</b></summary>
+<summary><b><code>> ls ./lab --all</code> — experiments, games &amp; earlier work</b></summary>
 
 <br/>
 
-| Project | What it is | Stack | Link |
+| Project | What it is | Stack | Live |
 |---|---|---|---|
-| **anti-slop-design** | A Claude skill + checker that keeps vibe-coded websites from looking AI-generated | `Python` | [repo](https://github.com/shivaganeshtalikota/anti-slop-design) |
-| **shivaganesht-portfolio-web** | This portfolio — Next.js 16, Tailwind v4, hand-written WebGL hero | `TypeScript` | [live](https://shivaganeshtalikota.vercel.app) · [repo](https://github.com/shivaganeshtalikota/shivaganesht-portfolio-web) |
-| **itdp-telangana** | Website for iTDP Telangana | `JavaScript` | [live](https://itdp-telangana.vercel.app) |
-| **phonerevive-website** | Smartphone-repair business site, Next.js static export | `TypeScript` | [live](https://phonerevive.vercel.app) |
-| **school-lms-android-app** | School LMS for Android | `Kotlin` | [repo](https://github.com/shivaganeshtalikota/school-lms-android-app) |
-| **agentic-ai-workshop-avn** | Material from the agentic-AI workshop I ran for 350+ students at AVNIET | `Python` | [repo](https://github.com/shivaganeshtalikota/agentic-ai-workshop-avn) |
-| **matrixo-website-deployment** | matriXO web-dev internship — technical evaluation round 1 | `TypeScript` | [live](https://matrixo-website-deployment.vercel.app) |
-| **scanseqjs** | Browser-side sequence scanning | `JavaScript` | [live](https://scanseqjs.vercel.app) |
-| **snake-game** | Game loop + collision detection, for fun | `JavaScript` | [play](https://snake-game-beige-mu.vercel.app) |
+| **ScanSeq** | Your webcam becomes a music instrument: light and motion turn into live melodies | `JavaScript` `Web Audio` | [scanseqjs.vercel.app](https://scanseqjs.vercel.app) |
+| **NEXUS** | A 3D particle universe you steer with hand gestures | `Three.js` `MediaPipe` | [open](https://realtime-3d-moving-model-ai.vercel.app) |
+| **Tetris 3D** | The falling-block puzzle in 3D, with a global leaderboard | `JavaScript` `3D` | [play](https://tetris-3d-game.vercel.app) |
+| **Invoice Financing dApp** | Hackathon build: early payment on invoices, settled on Algorand | `React` `Algorand` | [open](https://infinova-hackathon.vercel.app) |
+| **Snake** | Game loop + collision detection, for fun | `JavaScript` | [play](https://snake-game-beige-mu.vercel.app) |
+| **This portfolio** | Next.js 16, Tailwind v4, hand-written WebGL particle field behind every page | `TypeScript` | [shivaganeshtalikota.vercel.app](https://shivaganeshtalikota.vercel.app) |
+| **matriXO internship round** | Technical evaluation for matriXO's web-dev internship | `TypeScript` | [open](https://matrixo-website-deployment.vercel.app) |
+| **anti-slop-design** | A Claude skill + checker that keeps vibe-coded websites from looking AI-generated | `Python` | — |
+| **School LMS** | Learning-management app for schools | `Kotlin` `Android` | — |
+| **Agentic AI workshop** | Material from the workshop I ran for 350+ students at AVNIET | `Python` | — |
 | **PropChain** *(earlier)* | Fractional real-estate ownership via tokenised smart contracts | `Solidity` `Web3.js` | — |
 | **Psypher Bot** *(earlier)* | NLP + sentiment research chatbot for mental-health support | `Python` `NLTK` | — |
 | **Nutri Advice** *(earlier)* | ML nutrition recommender with a React Native client | `scikit-learn` | — |
@@ -422,7 +494,14 @@ Full list with photos → [shivaganeshtalikota.vercel.app/speaking](https://shiv
 
 **Roles** — Product Engineer · Software Engineer (full-stack / AI platform) · Applied AI Engineer — **full-time**
 
-**Freelance** — available for contract work: production websites taken from spec to deploy on your own domain, AI features and agent integrations added to existing products, and MVPs built end to end. Recent client work: [talikotaharikrishna.com](https://talikotaharikrishna.com), [iTDP Telangana](https://itdp-telangana.vercel.app), [Phone Revive](https://phonerevive.vercel.app).
+**Freelance** — taking new projects now:
+- **Business websites** designed, built and live on your own domain, with booking, quote and enquiry forms that land in your inbox or Google Sheet
+- **AI features & agent integrations** added to products you already run
+- **MVPs** built end to end, from the first call to launch, and I stay around after
+
+Live client work: [phonerevive.in](https://www.phonerevive.in) · [viplconstructions.com](https://www.viplconstructions.com) · [talikotaharikrishna.com](https://www.talikotaharikrishna.com) · [itdptelangana.com](https://itdptelangana.com)
+
+**How it goes** — a short call → a written scope and quote → you see progress as it's built → launch on your domain → support after.
 
 **Also** — speaking on agentic AI and building as a student · hands-on AI workshops · tech-brand collaborations
 
@@ -433,7 +512,7 @@ Full list with photos → [shivaganeshtalikota.vercel.app/speaking](https://shiv
 <div align="center">
 
 [![Work with me](https://img.shields.io/badge/Work_with_me-shivaganeshtalikota.vercel.app-4338ca?style=for-the-badge&labelColor=05070f&logo=vercel&logoColor=white)](https://shivaganeshtalikota.vercel.app/work-with-me)
-[![Freelance](https://img.shields.io/badge/Freelance-start_a_project-22c55e?style=for-the-badge&labelColor=05070f&logo=upwork&logoColor=white)](mailto:shivaganesht@icloud.com?subject=Freelance%20project)
+[![Freelance](https://img.shields.io/badge/Freelance-start_a_project-22c55e?style=for-the-badge&labelColor=05070f&logo=rocket&logoColor=white)](https://shivaganeshtalikota.vercel.app/contact?topic=project)
 [![Topmate](https://img.shields.io/badge/Topmate-book_a_1%3A1_·_5★-E44332?style=for-the-badge&labelColor=05070f)](https://topmate.io/shivaganesht)
 
 </div>

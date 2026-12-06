@@ -10,6 +10,7 @@ overwritten on every run of the generator.
 | `orbit.svg` | Tech stack riding three tilted orbits around a pulsing core | — |
 | `processes.svg` | `/now`, rendered as htop | — |
 | `timeline.svg` | Career as `git log --graph` — Amazon at HEAD, matriXO still running on its own branch | — |
+| `deploys.svg` | Every live production site as a `vercel ls` board, client work first | — |
 | `divider.svg` | Neon section rail with a travelling data packet | — |
 | `stats.svg` | GitHub activity HUD card | `github-readme-stats.vercel.app` |
 | `languages.svg` | Language split by bytes | `github-readme-stats.vercel.app/api/top-langs` |

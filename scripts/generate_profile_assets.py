@@ -1084,6 +1084,81 @@ def render_divider(data: dict) -> str:
 """
 
 
+DEPLOYS = [
+    # name, domain, kind, stack
+    ("Phone Revive", "phonerevive.in", "client", "Next.js · Sheets DB"),
+    ("VIPL Constructions", "viplconstructions.com", "client", "React · Vite"),
+    ("Talikota Hari Krishna", "talikotaharikrishna.com", "client", "React · Vite · te/en"),
+    ("iTDP Telangana", "itdptelangana.com", "client", "React · Vite · te/en"),
+    ("Afterself", "afterself-pink.vercel.app", "product", "Next.js · Claude"),
+    ("matriXO", "matrixo.in", "product", "Next.js · Firebase"),
+    ("BookADev", "matrixo-ondemand.vercel.app", "product", "Next.js"),
+    ("pAIr", "pair-code-unnati-proj.vercel.app", "product", "FastAPI · Gemini"),
+    ("ScanSeq", "scanseqjs.vercel.app", "lab", "Web Audio · camera"),
+    ("NEXUS", "realtime-3d-moving-model-ai.vercel.app", "lab", "Three.js · MediaPipe"),
+    ("Tetris 3D", "tetris-3d-game.vercel.app", "lab", "3D · leaderboard"),
+    ("Invoice dApp", "infinova-hackathon.vercel.app", "lab", "Algorand"),
+    ("Snake", "snake-game-beige-mu.vercel.app", "lab", "Canvas"),
+]
+
+
+def render_deploys(data: dict) -> str:
+    """Everything live, as a production deploy board. Client sites first,
+    because that is what someone hiring a freelancer wants to see."""
+    w = 1000
+    top, step = 96, 29
+    n = len(DEPLOYS)
+    h = top + n * step + 46
+    kind_c = {"client": "#4ade80", "product": ACCENT, "lab": "#c084fc"}
+    cols = (("NAME", 52), ("DOMAIN", 236), ("KIND", 580), ("STACK", 672), ("STATUS", 976))
+
+    head = "".join(
+        f'<text x="{x}" y="{top - 18}" font-family="{MONO}" font-size="10.5" letter-spacing="1.2" '
+        f'fill="{MUTED}"{" text-anchor=" + chr(34) + "end" + chr(34) if c == "STATUS" else ""}>{c}</text>'
+        for c, x in cols
+    )
+    rows = []
+    for i, (name, dom, kind, stack) in enumerate(DEPLOYS):
+        y = top + i * step
+        kc = kind_c[kind]
+        delay = 0.25 + i * 0.12
+        band = (
+            f'<rect x="20" y="{y - 18}" width="{w - 40}" height="{step - 2}" rx="5" fill="#ffffff" fill-opacity=".025"/>'
+            if i % 2 == 0 else ""
+        )
+        rows.append(
+            f'<g class="row" style="animation-delay:{delay:.2f}s">{band}'
+            f'<circle cx="36" cy="{y - 4.5}" r="3.6" fill="{kc}">'
+            f'<animate attributeName="opacity" values="1;.35;1" dur="2.4s" begin="{(i * 0.37) % 2.4:.2f}s" repeatCount="indefinite"/></circle>'
+            f'<text x="52" y="{y}" font-family="{MONO}" font-size="13" font-weight="700" fill="{TEXT}">{esc(name)}</text>'
+            f'<text x="236" y="{y}" font-family="{MONO}" font-size="12.5" fill="{ACCENT}">{esc(dom)}</text>'
+            f'<text x="580" y="{y}" font-family="{MONO}" font-size="12" fill="{kc}">{kind}</text>'
+            f'<text x="672" y="{y}" font-family="{MONO}" font-size="12" fill="{MUTED}">{esc(stack)}</text>'
+            f'<text x="976" y="{y}" text-anchor="end" font-family="{MONO}" font-size="12" font-weight="700" fill="#4ade80">&#9679; live</text>'
+            f'</g>'
+        )
+    counts = {k: sum(1 for d in DEPLOYS if d[2] == k) for k in kind_c}
+    foot = (
+        f'<text x="24" y="{h - 18}" font-family="{MONO}" font-size="11.5" fill="{MUTED}">'
+        f'{n} production deployments · {counts["client"]} client · {counts["product"]} product · {counts["lab"]} lab'
+        f'<tspan fill="{ACCENT2}">  ·  your site could be row {n + 1}</tspan></text>'
+        f'<rect x="{w - 34}" y="{h - 30}" width="8" height="14" fill="{ACCENT}">'
+        f'<animate attributeName="opacity" values="1;1;0;0" keyTimes="0;.5;.5;1" dur="1.1s" repeatCount="indefinite"/></rect>'
+    )
+    return f"""
+<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Live production deployments: {n} sites. Client work: phonerevive.in, viplconstructions.com, talikotaharikrishna.com, itdptelangana.com. Products: Afterself, matriXO, BookADev, pAIr. Lab: ScanSeq, NEXUS, Tetris 3D, Invoice dApp, Snake.">
+  <style>
+    .row {{ opacity: 0; animation: in .45s ease-out forwards; }}
+    @keyframes in {{ from {{ opacity: 0; transform: translateY(6px); }} to {{ opacity: 1; transform: translateY(0); }} }}
+  </style>
+  {hud_frame(w, h, "vercel ls --prod --all-clients", sub="every row is a real domain you can open right now", title_y=30)}
+  {head}
+  {''.join(rows)}
+  {foot}
+</svg>
+"""
+
+
 def main() -> int:
     print(f"Fetching GitHub data for @{USER} ...")
     try:
@@ -1111,6 +1186,7 @@ def main() -> int:
     write("processes.svg", render_processes(data))
     write("divider.svg", render_divider(data))
     write("timeline.svg", render_timeline(data))
+    write("deploys.svg", render_deploys(data))
     print("Done.")
     return 0
 
