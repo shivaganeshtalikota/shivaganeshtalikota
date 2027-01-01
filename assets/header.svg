@@ -56,7 +56,7 @@
   <rect x="0" y="197" width="1000" height="2" fill="url(#rim)"/>
   <rect x="0" y="195" width="1000" height="6" fill="url(#rim)" opacity=".5" filter="url(#soft)"/>
 
-  <text class="rise d1" x="56" y="52" font-family="'JetBrains Mono','Fira Code',ui-monospace,'SF Mono',Consolas,monospace" font-size="12" letter-spacing="1.2" fill="#22d3ee">// sys.boot &#183; hyd-in &#183; 17.385&#176;N 78.487&#176;E &#183; v2026.12</text>
+  <text class="rise d1" x="56" y="52" font-family="'JetBrains Mono','Fira Code',ui-monospace,'SF Mono',Consolas,monospace" font-size="12" letter-spacing="1.2" fill="#22d3ee">// sys.boot &#183; hyd-in &#183; 17.385&#176;N 78.487&#176;E &#183; v2027.01</text>
 
   <g class="rise d2" font-family="'Segoe UI',Ubuntu,'Helvetica Neue',Helvetica,sans-serif" font-size="46" font-weight="800" letter-spacing="1">
     <text class="g1" x="56" y="108" fill="#22d3ee" fill-opacity=".85">SHIVA GANESH TALIKOTA</text>
